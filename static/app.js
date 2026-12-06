@@ -51,6 +51,47 @@
         }
       });
     }
+
+    // Pilih dari kontak HP (Contact Picker API, ADR-022). Hanya Chrome Android
+    // dan Safari iOS dengan feature flag; di browser lain tombol tetap tersembunyi.
+    var pick = document.getElementById("pick-contact");
+    if (pick && nameInput && phoneInput && navigator.contacts && navigator.contacts.select) {
+      pick.hidden = false;
+      pick.addEventListener("click", function () {
+        navigator.contacts.select(["name", "tel"], { multiple: false }).then(function (list) {
+          if (!list || !list.length) return; // dibatalkan
+          var c = list[0];
+          var tel = pickPhone(c.tel || []);
+          var name = ((c.name && c.name[0]) || "").trim();
+          // Nomor sudah ada di pelanggan lama → pakai nama yang tersimpan,
+          // supaya satu pelanggan tidak punya dua nama berbeda.
+          var known = tel && knownCustomerName(tel);
+          if (known || name) nameInput.value = (known || name).slice(0, 80);
+          if (tel) phoneInput.value = tel;
+          (tel ? nameInput : phoneInput).focus();
+        }).catch(function () { /* izin ditolak / tidak didukung: isi manual */ });
+      });
+    }
+  }
+
+  // "+62 812-3456-7890" → "081234567890" (bentuk yang sama dengan isian manual;
+  // normalisasi final tetap di server, domain::phone::normalize).
+  function localPhone(raw) {
+    var d = String(raw || "").replace(/\D/g, "");
+    return d.indexOf("62") === 0 ? "0" + d.slice(2) : d;
+  }
+  // Satu kontak bisa punya beberapa nomor: utamakan nomor HP (08…).
+  function pickPhone(tels) {
+    var nums = tels.map(localPhone).filter(Boolean);
+    for (var i = 0; i < nums.length; i++) if (nums[i].indexOf("08") === 0) return nums[i];
+    return nums[0] || "";
+  }
+  function knownCustomerName(tel) {
+    var opts = document.querySelectorAll("#customer-suggestions option");
+    for (var i = 0; i < opts.length; i++) {
+      if (localPhone(opts[i].dataset.phone) === tel) return opts[i].value;
+    }
+    return "";
   }
 
   // ---------- Salin teks tagihan (cadangan kalau wa.me gagal) ----------

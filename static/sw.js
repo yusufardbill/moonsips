@@ -9,8 +9,9 @@
 //   mengambil versi baru di belakang untuk kunjungan berikutnya.
 // - POST, /uploads, /bayar, dan origin lain: tidak disentuh.
 //
-// Naikkan VERSION kalau daftar PRECACHE berubah.
-const VERSION = "v1";
+// Naikkan VERSION kalau daftar PRECACHE berubah, atau kalau app.js/app.css baru
+// harus langsung terpakai tanpa menunggu kunjungan kedua.
+const VERSION = "v2";
 const CACHE = "moonsips-static-" + VERSION;
 const OFFLINE_URL = "/static/offline.html";
 const PRECACHE = [
