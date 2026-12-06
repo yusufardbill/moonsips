@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block title %}Pengaturan{% endblock %}
+{% block content %}
+<main class="page">
+  <header class="header">
+    <h1 class="h-page">Pengaturan</h1>
+    <p class="muted">Atur template pesan tagihan WhatsApp dan gambar QRIS.</p>
+  </header>
+
+  {% if saved %}<p class="alert alert-ok" role="status">Pengaturan tersimpan.</p>{% endif %}
+  {% if let Some(err) = error %}<p class="alert alert-error" role="alert">{{ err }}</p>{% endif %}
+
+  <form id="settings-form" class="stack" method="post" action="/settings" enctype="multipart/form-data">
+    <section class="card stack" aria-label="Template pesan WhatsApp">
+      <div class="stack-xs">
+        <h2 class="h-section">Template pesan WhatsApp</h2>
+        <p class="label-sm muted">Ketuk variabel di bawah untuk menyisipkan otomatis.</p>
+      </div>
+      <div class="row wrap" style="justify-content:flex-start;gap:4px" role="group" aria-label="Variabel template">
+        <button type="button" class="tag-btn" data-insert="{nama}">{nama}</button>
+        <button type="button" class="tag-btn" data-insert="{total}">{total}</button>
+        <button type="button" class="tag-btn" data-insert="{link}">{link}</button>
+        <button type="button" class="tag-btn" data-insert="{batch}">{batch}</button>
+      </div>
+      <label class="field">
+        <span class="sr-only">Isi template pesan WhatsApp</span>
+        <textarea id="wa-template" class="input" name="template" rows="5" maxlength="1000" required>{{ template }}</textarea>
+      </label>
+      <div class="stack-xs">
+        <span class="label-sm muted">Pratinjau chat WhatsApp</span>
+        <div style="background:var(--swiss-coffee);border:1px solid var(--veil);border-radius:var(--r-md);padding:12px">
+          <p id="wa-preview" class="wa-bubble">{{ template }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card stack" aria-label="Gambar QRIS">
+      <div class="stack-xs">
+        <h2 class="h-section">Gambar QRIS</h2>
+        <p class="label-sm muted">Ditampilkan di halaman bayar pelanggan. PNG atau JPEG, maks 2 MB.</p>
+      </div>
+      <div class="stack center" style="background:var(--swiss-coffee);border:1px solid var(--veil);border-radius:var(--r-md);padding:16px">
+        {% if let Some(url) = qris_url %}
+        <img id="qris-preview" class="qris-img" style="width:176px;height:176px" src="{{ url }}" alt="Pratinjau kode QRIS MoonSips">
+        {% else %}
+        <img id="qris-preview" class="qris-img" style="width:176px;height:176px;display:none" alt="Pratinjau kode QRIS MoonSips">
+        <p id="qris-empty" class="label-sm muted">Belum ada gambar QRIS.</p>
+        {% endif %}
+        <label class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>{% if qris_url.is_some() %}Ganti gambar QRIS{% else %}Pilih gambar QRIS{% endif %}</span>
+          <input id="qris-input" class="sr-only" type="file" name="qris" accept="image/png,image/jpeg">
+        </label>
+      </div>
+    </section>
+
+    <button class="btn btn-primary btn-block" type="submit">Simpan pengaturan</button>
+  </form>
+
+  <form method="post" action="/logout" class="desktop-hide">
+    <button class="btn btn-ghost btn-block" type="submit">Keluar</button>
+  </form>
+</main>
+{% endblock %}

@@ -1,0 +1,10 @@
+{#- Respons htmx setelah toggle lunas: kartu baru + ringkasan & toast (out-of-band). -#}
+{% include "partials/order_card.html" %}
+{% let oob = true %}
+{% include "partials/summary_card.html" %}
+<div id="toast" class="toast-slot" aria-live="polite" hx-swap-oob="true">
+  <div class="toast" role="status">
+    <span>Order {{ o.customer_name }} ditandai {% if o.paid %}lunas{% else %}belum bayar{% endif %}</span>
+    <button type="button" hx-post="/orders/{{ o.id }}/paid" hx-target="#order-{{ o.id }}" hx-swap="outerHTML">Urungkan</button>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+# /etc/systemd/system/moonsips.service
+[Unit]
+Description=MoonSips Pre-Order
+After=network.target
+
+[Service]
+User=moonsips
+Group=moonsips
+WorkingDirectory=/opt/moonsips
+EnvironmentFile=/etc/moonsips.env
+ExecStart=/opt/moonsips/moonsips
+Restart=on-failure
+RestartSec=2
+
+# Hardening ringan: hanya boleh menulis ke folder data.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/moonsips
+
+[Install]
+WantedBy=multi-user.target

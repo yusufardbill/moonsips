@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+{% block title %}{{ batch.name }}{% endblock %}
+{% block content %}
+<main class="page wide">
+  <header class="header">
+    <div class="row">
+      <a class="brand mobile-brand" href="/">{% include "partials/moon.svg" %}MoonSips</a>
+      <a class="label-sm muted" href="/batches">Semua batch</a>
+    </div>
+    <div class="row-base wrap">
+      <div class="row" style="gap:12px;justify-content:flex-start">
+        <h1 class="h-page">{{ batch.name }}</h1>
+        {% if batch.is_open() %}<span class="pill pill-open" role="status">Buka</span>{% else %}<span class="pill pill-closed" role="status">Ditutup</span>{% endif %}
+      </div>
+      <span class="label-sm muted">Kirim {{ batch.delivery_pretty() }}</span>
+    </div>
+  </header>
+
+  <div class="two-col">
+    <div class="stack">
+      <div class="mobile-summary">
+        {% let oob = false %}
+        {% include "partials/summary_card.html" %}
+      </div>
+
+      <nav class="chips" aria-label="Filter status pembayaran">
+        <a class="chip" href="/batches/{{ batch.id }}" {% if filter == "all" %}aria-current="true"{% endif %}>Semua</a>
+        <a class="chip" href="/batches/{{ batch.id }}?status=unpaid" {% if filter == "unpaid" %}aria-current="true"{% endif %}>Belum bayar</a>
+        <a class="chip" href="/batches/{{ batch.id }}?status=paid" {% if filter == "paid" %}aria-current="true"{% endif %}>Lunas</a>
+      </nav>
+
+      <section class="stack-sm" aria-label="Daftar order">
+        {% for o in orders %}
+          {% include "partials/order_card.html" %}
+        {% else %}
+          <div class="card empty">
+            {% include "partials/moon.svg" %}
+            {% if filter == "all" %}
+            <p>Belum ada order. Yuk catat yang pertama.</p>
+            {% else %}
+            <p>Tidak ada order dengan status ini.</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </section>
+
+      <section class="stack-sm" aria-label="Status batch">
+        {% if batch.is_open() %}
+        <form method="post" action="/batches/{{ batch.id }}/close" onsubmit="return confirm('Tutup batch ini? Order baru tidak bisa ditambah, tapi status bayar masih bisa diubah.')">
+          <button class="btn btn-secondary btn-block" type="submit">Tutup batch</button>
+        </form>
+        {% else %}
+        <p class="alert alert-info">Batch sudah ditutup. Order tidak bisa ditambah atau diubah, tapi status bayar masih bisa diganti.</p>
+        <form method="post" action="/batches/{{ batch.id }}/reopen" onsubmit="return confirm('Buka lagi batch ini?')">
+          <button class="btn btn-ghost btn-block" type="submit">Buka lagi batch</button>
+        </form>
+        {% endif %}
+      </section>
+    </div>
+
+    <aside class="stack desktop-only">
+      <section class="card stack-sm" aria-label="Ringkasan produksi">
+        <div class="row-base">
+          <h2 class="h-section">Rekap produksi</h2>
+          <span class="label-sm muted num">{{ total_qty }} botol</span>
+        </div>
+        <div class="card-list" style="border:none">
+          {% for r in recap %}
+          <div class="row" style="padding:8px 0">
+            <span>{{ r.name }}</span>
+            <span class="label-lg num">{{ r.qty }}</span>
+          </div>
+          {% else %}
+          <p class="label-sm muted">Belum ada item.</p>
+          {% endfor %}
+        </div>
+        <a class="btn btn-secondary btn-sm" href="/batches/{{ batch.id }}/recap">Lihat rekap lengkap</a>
+      </section>
+    </aside>
+  </div>
+</main>
+{% endblock %}
+
+{% block bottom_action %}
+{% if batch.is_open() %}
+<div class="bottom-action">
+  <a class="btn btn-primary btn-block" href="/batches/{{ batch.id }}/orders/new">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    Order baru
+  </a>
+</div>
+{% endif %}
+{% endblock %}

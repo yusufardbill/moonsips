@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block title %}Batch PO{% endblock %}
+{% block content %}
+<main class="page">
+  <header class="header">
+    <a class="brand mobile-brand" href="/">{% include "partials/moon.svg" %}MoonSips</a>
+    <h1 class="h-page">Batch PO</h1>
+    <p class="muted">Satu batch = satu periode pre-order dengan tanggal kirim.</p>
+  </header>
+
+  <section class="card stack" aria-label="Buka batch baru">
+    <h2 class="h-section">Buka batch baru</h2>
+    {% if let Some(err) = error %}<p class="alert alert-error" role="alert">{{ err }}</p>{% endif %}
+    <form class="stack" method="post" action="/batches">
+      <label class="field">
+        <span>Nama batch</span>
+        <input class="input" name="name" value="{{ form_name }}" placeholder="Contoh: PO Jumat 12 Des" required maxlength="80">
+      </label>
+      <label class="field">
+        <span>Tanggal kirim</span>
+        <input class="input" type="date" name="delivery_date" value="{{ form_date }}" required>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Buka batch</button>
+    </form>
+  </section>
+
+  {% if !batches.is_empty() %}
+  <section class="stack-sm" aria-label="Daftar batch">
+    <h2 class="h-section">Semua batch</h2>
+    <div class="card card-list">
+      {% for b in batches %}
+      <a class="item row" href="/batches/{{ b.id }}" style="text-decoration:none">
+        <div class="stack-xs grow">
+          <span class="label-lg">{{ b.name }}</span>
+          <span class="label-sm muted">Kirim {{ b.delivery_pretty() }}</span>
+        </div>
+        {% if b.is_open() %}<span class="pill pill-open">Buka</span>{% else %}<span class="pill pill-closed">Ditutup</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</main>
+{% endblock %}

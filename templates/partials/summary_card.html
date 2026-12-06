@@ -1,0 +1,18 @@
+{#- Kartu ringkasan omzet. Butuh variabel `summary`. id="summary" dipakai htmx (out-of-band swap). -#}
+<article id="summary" class="card card-lemon stack-sm" {% if oob %}hx-swap-oob="true"{% endif %}>
+  <div class="row-base">
+    <span class="label-sm muted">Total omzet</span>
+    <span class="label-sm num">{{ summary.order_count }} order</span>
+  </div>
+  <p class="big-num">{{ summary.revenue() }}</p>
+  <div class="divider stack-xs">
+    <div class="row">
+      <span class="label-md num">{{ summary.unpaid_count }} belum bayar</span>
+      <span class="label-sm num">{{ summary.unpaid_total }}</span>
+    </div>
+    <div class="row grove">
+      <span class="label-sm num">{{ summary.paid_count }} lunas</span>
+      <span class="label-sm num">{{ summary.paid_total }}</span>
+    </div>
+  </div>
+</article>

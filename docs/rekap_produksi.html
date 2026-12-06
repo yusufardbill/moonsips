@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekap Produksi — MoonSips Pre-Order</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swiss-coffee': '#f9f1e0',
+        'on-swiss-coffee': '#523c30',
+        'dark-chocolate': '#523c30',
+        'on-dark-chocolate': '#f9f1e0',
+        'hillside-grove': '#99a285',
+        'lemon-meringue': '#fff0bf',
+        'on-lemon-meringue': '#523c30',
+        'blue-veil': '#d2d8d6',
+        'on-blue-veil': '#523c30',
+        'muted-cocoa': '#7a6a5e',
+        'deep-grove': '#56614a',
+        'terracotta': '#9c4a32',
+        'white': '#ffffff',
+        'on-white': '#523c30',
+        'light-primary': '#523c30',
+        'light-on-primary': '#f9f1e0',
+        'light-surface': '#f9f1e0',
+        'light-on-surface': '#523c30',
+        'light-surface-card': '#ffffff',
+        'light-on-surface-card': '#523c30',
+        'light-outline': '#d2d8d6',
+        'light-error': '#9c4a32',
+        'light-on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-swiss-coffee text-dark-chocolate font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline italic text-headline-lg text-dark-chocolate">Rekap Produksi</h1>
+        <span class="text-label-sm text-muted-cocoa">PO Jumat 12 Des</span>
+      </div>
+      <p class="text-body-md text-muted-cocoa">Ringkasan jumlah botol yang perlu disiapkan.</p>
+    </header>
+
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Omzet & Paid vs Unpaid Split -->
+      <section class="rounded-md bg-lemon-meringue border border-blue-veil p-gutter-md flex flex-col gap-gutter-sm" aria-label="Ringkasan pembayaran">
+        <div class="flex items-baseline justify-between">
+          <span class="text-label-sm text-muted-cocoa">Total omzet</span>
+          <span class="text-label-sm text-dark-chocolate tabular-nums">14 order</span>
+        </div>
+        <p class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">Rp612.000</p>
+
+        <div class="pt-gutter-sm border-t border-blue-veil flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-body-md text-deep-grove font-medium">Sudah lunas (11 order)</span>
+            <span class="text-label-lg text-deep-grove tabular-nums">Rp476.000</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-body-md text-dark-chocolate">Belum bayar (3 order)</span>
+            <span class="text-label-lg text-dark-chocolate tabular-nums">Rp136.000</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Production List -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Jumlah per menu">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-body text-headline-md text-dark-chocolate">Jumlah per menu</h2>
+          <span class="text-label-sm text-muted-cocoa tabular-nums">Total 54 botol</span>
+        </div>
+
+        <div class="rounded-md bg-white border border-blue-veil divide-y divide-blue-veil">
+          <!-- Milktea -->
+          <div class="px-gutter-md py-3.5 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="text-label-lg text-dark-chocolate">Milktea</span>
+              <span class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">23</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">Reguler ×15</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">Large ×8</span>
+            </div>
+          </div>
+
+          <!-- Jamu Kunyit Asam -->
+          <div class="px-gutter-md py-3.5 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="text-label-lg text-dark-chocolate">Jamu Kunyit Asam</span>
+              <span class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">12</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">250 ml ×8</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">500 ml ×4</span>
+            </div>
+          </div>
+
+          <!-- Cendol -->
+          <div class="px-gutter-md py-3.5 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="text-label-lg text-dark-chocolate">Cendol</span>
+              <span class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">10</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">Reguler ×10</span>
+            </div>
+          </div>
+
+          <!-- Jamu Beras Kencur -->
+          <div class="px-gutter-md py-3.5 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="text-label-lg text-dark-chocolate">Jamu Beras Kencur</span>
+              <span class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">9</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">250 ml ×6</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">500 ml ×3</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] grid grid-cols-4 border-t border-blue-veil bg-white z-20">
+      <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+          <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+        </svg>
+        <span class="text-label-sm">Order</span>
+      </a>
+      <a href="#" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-hillside-grove text-dark-chocolate">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <path d="M8 11h8M8 15h5"></path>
+        </svg>
+        <span class="text-label-sm font-bold text-dark-chocolate">Rekap</span>
+      </a>
+      <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+        </svg>
+        <span class="text-label-sm">Menu</span>
+      </a>
+      <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span class="text-label-sm">Atur</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,2127 @@
+<!-- Halaman Bayar Pelanggan -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran — MoonSips</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swiss-coffee': '#f9f1e0',
+        'on-swiss-coffee': '#523c30',
+        'dark-chocolate': '#523c30',
+        'on-dark-chocolate': '#f9f1e0',
+        'hillside-grove': '#99a285',
+        'lemon-meringue': '#fff0bf',
+        'on-lemon-meringue': '#523c30',
+        'blue-veil': '#d2d8d6',
+        'on-blue-veil': '#523c30',
+        'muted-cocoa': '#7a6a5e',
+        'deep-grove': '#56614a',
+        'terracotta': '#9c4a32',
+        'white': '#ffffff',
+        'on-white': '#523c30',
+        'light-primary': '#523c30',
+        'light-on-primary': '#f9f1e0',
+        'light-surface': '#f9f1e0',
+        'light-on-surface': '#523c30',
+        'light-surface-card': '#ffffff',
+        'light-on-surface-card': '#523c30',
+        'light-outline': '#d2d8d6',
+        'light-error': '#9c4a32',
+        'light-on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-swiss-coffee text-dark-chocolate font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Brand & Greeting -->
+    <header class="flex flex-col items-center text-center gap-gutter-xs pt-gutter-sm">
+      <div class="flex items-center gap-2">
+        <svg class="w-6 h-6 text-dark-chocolate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span class="font-headline italic text-headline-lg text-dark-chocolate">MoonSips</span>
+      </div>
+      <h1 class="font-headline italic text-display-lg-mobile text-dark-chocolate mt-gutter-sm">Halo Bu Sari</h1>
+      <p class="text-body-md text-muted-cocoa">Rincian pesananmu untuk PO Jumat 12 Des</p>
+    </header>
+
+    <!-- Order Breakdown Card -->
+    <section class="rounded-md bg-white border border-blue-veil p-gutter-md flex flex-col gap-gutter-sm" aria-label="Rincian pesanan">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="text-body-md text-dark-chocolate">Milktea ×2</span>
+        <span class="text-body-md text-dark-chocolate tabular-nums">Rp30.000</span>
+      </div>
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="text-body-md text-dark-chocolate">Cendol ×1</span>
+        <span class="text-body-md text-dark-chocolate tabular-nums">Rp12.000</span>
+      </div>
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="text-body-md text-muted-cocoa">Ongkir</span>
+        <span class="text-body-md text-muted-cocoa tabular-nums">Rp5.000</span>
+      </div>
+      <div class="pt-gutter-sm border-t border-blue-veil flex items-baseline justify-between gap-gutter-sm">
+        <span class="text-label-lg text-dark-chocolate">Total bayar</span>
+        <span class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">Rp47.000</span>
+      </div>
+    </section>
+
+    <!-- QRIS Card -->
+    <section class="rounded-md bg-white border border-blue-veil p-gutter-lg flex flex-col items-center text-center gap-gutter-md" aria-label="Kode pembayaran QRIS">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1qsuPc6YJT8lR2spPdbPzGh0XAgw41032-3M3ZHv5AcQWOmip_xRygMO-Hdm2P2DdLukfXU5wXTAbkGqJY_aLaTmLws4Zxp8PfO1nxXbb3p0rHzeAo1ByQ7U3uCZTmBfdZaNOR5nVp18AC2sWNYFLomKlnhFMMrw-d572aGHZQo8chtK8LiVm7qoNaMp4iu5EPMvqRnLIaX0dgFKwhiMZyyXK7dqR7CsRmWV7V3jo9aLY2-32jsWs" alt="Kode QRIS MoonSips untuk pembayaran Rp47.000" class="w-56 h-56 object-contain rounded-DEFAULT border border-blue-veil p-2 bg-white">
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-dark-chocolate text-swiss-coffee font-body text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:opacity-90">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span data-design-text-token="label-lg">Simpan QRIS</span>
+      </button>
+
+      <div class="rounded-DEFAULT bg-lemon-meringue px-gutter-md py-2.5 w-full">
+        <p class="text-body-md text-dark-chocolate text-balance">Setelah bayar, kirim bukti ke WhatsApp ya</p>
+      </div>
+    </section>
+
+  </main>
+
+
+</body></html>
+
+<!-- Pengaturan -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaturan — MoonSips Pre-Order</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swiss-coffee': '#f9f1e0',
+        'on-swiss-coffee': '#523c30',
+        'dark-chocolate': '#523c30',
+        'on-dark-chocolate': '#f9f1e0',
+        'hillside-grove': '#99a285',
+        'lemon-meringue': '#fff0bf',
+        'on-lemon-meringue': '#523c30',
+        'blue-veil': '#d2d8d6',
+        'on-blue-veil': '#523c30',
+        'muted-cocoa': '#7a6a5e',
+        'deep-grove': '#56614a',
+        'terracotta': '#9c4a32',
+        'white': '#ffffff',
+        'on-white': '#523c30',
+        'light-primary': '#523c30',
+        'light-on-primary': '#f9f1e0',
+        'light-surface': '#f9f1e0',
+        'light-on-surface': '#523c30',
+        'light-surface-card': '#ffffff',
+        'light-on-surface-card': '#523c30',
+        'light-outline': '#d2d8d6',
+        'light-error': '#9c4a32',
+        'light-on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-swiss-coffee text-dark-chocolate font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-xs">
+      <h1 class="font-headline italic text-headline-lg text-dark-chocolate">Pengaturan</h1>
+      <p class="text-body-md text-muted-cocoa">Atur template pesan tagihan WhatsApp dan gambar QRIS.</p>
+    </header>
+
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- WhatsApp Template Editor -->
+      <section class="rounded-md bg-white border border-blue-veil p-gutter-md flex flex-col gap-gutter-md" aria-label="Template pesan WhatsApp">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-body text-headline-md text-dark-chocolate">Template pesan WhatsApp</h2>
+          <p class="text-label-sm text-muted-cocoa">Ketuk variabel di bawah untuk menyisipkan otomatis.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Variabel template">
+          <button type="button" onclick="insertTag(&#39;{nama}&#39;)" class="min-h-[36px] px-3 py-1 rounded-full bg-lemon-meringue border border-blue-veil text-dark-chocolate text-label-sm hover:bg-hillside-grove">{nama}</button>
+          <button type="button" onclick="insertTag(&#39;{total}&#39;)" class="min-h-[36px] px-3 py-1 rounded-full bg-lemon-meringue border border-blue-veil text-dark-chocolate text-label-sm hover:bg-hillside-grove">{total}</button>
+          <button type="button" onclick="insertTag(&#39;{link}&#39;)" class="min-h-[36px] px-3 py-1 rounded-full bg-lemon-meringue border border-blue-veil text-dark-chocolate text-label-sm hover:bg-hillside-grove">{link}</button>
+          <button type="button" onclick="insertTag(&#39;{batch}&#39;)" class="min-h-[36px] px-3 py-1 rounded-full bg-lemon-meringue border border-blue-veil text-dark-chocolate text-label-sm hover:bg-hillside-grove">{batch}</button>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="sr-only">Isi template pesan WhatsApp</span>
+          <textarea id="wa-template" rows="4" oninput="updatePreview()" class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">Halo {nama}, terima kasih sudah pesan {batch} di MoonSips! Total pesananmu {total}. Pembayaran via QRIS bisa lewat link ini ya: {link}</textarea>
+        </label>
+
+        <!-- Live WhatsApp Chat Bubble Preview -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="text-label-sm text-muted-cocoa">Pratinjau chat WhatsApp</span>
+          <div class="rounded-md bg-swiss-coffee border border-blue-veil p-3">
+            <div class="rounded-md bg-lemon-meringue border border-blue-veil p-3 flex flex-col gap-1">
+              <p id="wa-preview" class="text-body-md text-dark-chocolate text-pretty">Halo Bu Sari, terima kasih sudah pesan PO Jumat 12 Des di MoonSips! Total pesananmu Rp47.000. Pembayaran via QRIS bisa lewat link ini ya: moonsips.id/bayar/bu-sari</p>
+              <span class="text-label-sm text-muted-cocoa self-end tabular-nums">10.15</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QRIS Upload & Preview -->
+      <section class="rounded-md bg-white border border-blue-veil p-gutter-md flex flex-col gap-gutter-md" aria-label="Gambar QRIS">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-body text-headline-md text-dark-chocolate">Gambar QRIS</h2>
+          <p class="text-label-sm text-muted-cocoa">Ditampilkan di halaman bayar pelanggan.</p>
+        </div>
+
+        <div class="rounded-md bg-swiss-coffee border border-blue-veil p-gutter-md flex flex-col items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1qsuPc6YJT8lR2spPdbPzGh0XAgw41032-3M3ZHv5AcQWOmip_xRygMO-Hdm2P2DdLukfXU5wXTAbkGqJY_aLaTmLws4Zxp8PfO1nxXbb3p0rHzeAo1ByQ7U3uCZTmBfdZaNOR5nVp18AC2sWNYFLomKlnhFMMrw-d572aGHZQo8chtK8LiVm7qoNaMp4iu5EPMvqRnLIaX0dgFKwhiMZyyXK7dqR7CsRmWV7V3jo9aLY2-32jsWs" alt="Pratinjau kode QRIS MoonSips" class="w-44 h-44 object-contain rounded-DEFAULT bg-white border border-blue-veil p-2">
+          <button type="button" class="min-h-[44px] px-gutter-md py-gutter-xs rounded-DEFAULT bg-white border border-blue-veil text-dark-chocolate font-body text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-lemon-meringue">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>Ganti gambar QRIS</span>
+          </button>
+        </div>
+      </section>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-dark-chocolate text-swiss-coffee font-body text-label-lg inline-flex items-center justify-center hover:opacity-90">
+        <span data-design-text-token="label-lg">Simpan pengaturan</span>
+      </button>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] grid grid-cols-4 border-t border-blue-veil bg-white z-20">
+      <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+          <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+        </svg>
+        <span class="text-label-sm">Order</span>
+      </a>
+      <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <path d="M8 11h8M8 15h5"></path>
+        </svg>
+        <span class="text-label-sm">Rekap</span>
+      </a>
+      <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+        </svg>
+        <span class="text-label-sm">Menu</span>
+      </a>
+      <a href="#" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-hillside-grove text-dark-chocolate">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span class="text-label-sm font-bold text-dark-chocolate">Atur</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    function insertTag(tag) {
+      var ta = document.getElementById('wa-template');
+      ta.value = ta.value + ' ' + tag;
+      updatePreview();
+    }
+
+    function updatePreview() {
+      var raw = document.getElementById('wa-template').value;
+      var rendered = raw
+        .replace(/\{nama\}/g, 'Bu Sari')
+        .replace(/\{total\}/g, 'Rp47.000')
+        .replace(/\{batch\}/g, 'PO Jumat 12 Des')
+        .replace(/\{link\}/g, 'moonsips.id/bayar/bu-sari');
+      document.getElementById('wa-preview').textContent = rendered;
+    }
+  </script>
+
+
+</body></html>
+
+<!-- Kelola Menu -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Menu — MoonSips Pre-Order</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swiss-coffee': '#f9f1e0',
+        'on-swiss-coffee': '#523c30',
+        'dark-chocolate': '#523c30',
+        'on-dark-chocolate': '#f9f1e0',
+        'hillside-grove': '#99a285',
+        'lemon-meringue': '#fff0bf',
+        'on-lemon-meringue': '#523c30',
+        'blue-veil': '#d2d8d6',
+        'on-blue-veil': '#523c30',
+        'muted-cocoa': '#7a6a5e',
+        'deep-grove': '#56614a',
+        'terracotta': '#9c4a32',
+        'white': '#ffffff',
+        'on-white': '#523c30',
+        'light-primary': '#523c30',
+        'light-on-primary': '#f9f1e0',
+        'light-surface': '#f9f1e0',
+        'light-on-surface': '#523c30',
+        'light-surface-card': '#ffffff',
+        'light-on-surface-card': '#523c30',
+        'light-outline': '#d2d8d6',
+        'light-error': '#9c4a32',
+        'light-on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-swiss-coffee text-dark-chocolate font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col relative pb-36" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-xs">
+      <h1 class="font-headline italic text-headline-lg text-dark-chocolate">Kelola Menu</h1>
+      <p class="text-body-md text-muted-cocoa">Aktifkan minuman yang dijual di batch ini. Varian ukuran ditulis terpisah.</p>
+    </header>
+
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-md">
+
+      <section class="rounded-md bg-white border border-blue-veil divide-y divide-blue-veil" aria-label="Daftar menu">
+        <!-- Menu 1 -->
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <p class="text-label-lg text-dark-chocolate">Jamu Kunyit Asam</p>
+            <p class="text-label-sm text-muted-cocoa tabular-nums">Rp10.000</p>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Aktifkan Jamu Kunyit Asam" onclick="toggleSwitch(this)" class="w-12 h-7 shrink-0 rounded-full bg-hillside-grove p-0.5 inline-flex items-center justify-end transition-colors duration-state-change ease-state-change">
+            <span class="w-6 h-6 rounded-full bg-white border border-blue-veil block"></span>
+          </button>
+        </div>
+
+        <!-- Menu 2 -->
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <p class="text-label-lg text-dark-chocolate">Jamu Beras Kencur</p>
+            <p class="text-label-sm text-muted-cocoa tabular-nums">Rp10.000</p>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Aktifkan Jamu Beras Kencur" onclick="toggleSwitch(this)" class="w-12 h-7 shrink-0 rounded-full bg-hillside-grove p-0.5 inline-flex items-center justify-end transition-colors duration-state-change ease-state-change">
+            <span class="w-6 h-6 rounded-full bg-white border border-blue-veil block"></span>
+          </button>
+        </div>
+
+        <!-- Menu 3 -->
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <p class="text-label-lg text-dark-chocolate">Milktea</p>
+            <p class="text-label-sm text-muted-cocoa tabular-nums">Rp15.000</p>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Aktifkan Milktea" onclick="toggleSwitch(this)" class="w-12 h-7 shrink-0 rounded-full bg-hillside-grove p-0.5 inline-flex items-center justify-end transition-colors duration-state-change ease-state-change">
+            <span class="w-6 h-6 rounded-full bg-white border border-blue-veil block"></span>
+          </button>
+        </div>
+
+        <!-- Menu 4 -->
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <p class="text-label-lg text-dark-chocolate">Milktea Large</p>
+            <p class="text-label-sm text-muted-cocoa tabular-nums">Rp20.000</p>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Aktifkan Milktea Large" onclick="toggleSwitch(this)" class="w-12 h-7 shrink-0 rounded-full bg-hillside-grove p-0.5 inline-flex items-center justify-end transition-colors duration-state-change ease-state-change">
+            <span class="w-6 h-6 rounded-full bg-white border border-blue-veil block"></span>
+          </button>
+        </div>
+
+        <!-- Menu 5 -->
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <p class="text-label-lg text-dark-chocolate">Cendol</p>
+            <p class="text-label-sm text-muted-cocoa tabular-nums">Rp12.000</p>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Aktifkan Cendol" onclick="toggleSwitch(this)" class="w-12 h-7 shrink-0 rounded-full bg-hillside-grove p-0.5 inline-flex items-center justify-end transition-colors duration-state-change ease-state-change">
+            <span class="w-6 h-6 rounded-full bg-white border border-blue-veil block"></span>
+          </button>
+        </div>
+
+        <!-- Menu 6 (Inactive example) -->
+        <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <p class="text-label-lg text-muted-cocoa">Es Kopi Susu Gula Aren</p>
+            <p class="text-label-sm text-muted-cocoa tabular-nums">Rp18.000</p>
+          </div>
+          <button type="button" role="switch" aria-checked="false" aria-label="Aktifkan Es Kopi Susu Gula Aren" onclick="toggleSwitch(this)" class="w-12 h-7 shrink-0 rounded-full bg-blue-veil p-0.5 inline-flex items-center justify-start transition-colors duration-state-change ease-state-change">
+            <span class="w-6 h-6 rounded-full bg-white block"></span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Add Menu Bottom Sheet (hidden until + Tambah menu clicked) -->
+    <div id="add-menu-sheet" class="hidden fixed inset-0 z-30 flex items-end justify-center bg-dark-chocolate/40">
+      <div class="w-full max-w-[390px] rounded-t-xl bg-swiss-coffee border-t border-blue-veil p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline italic text-headline-lg text-dark-chocolate">Tambah menu</h2>
+          <button type="button" onclick="toggleSheet(false)" aria-label="Tutup" class="w-[44px] h-[44px] rounded-DEFAULT text-dark-chocolate inline-flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-dark-chocolate">Nama menu</span>
+          <input type="text" placeholder="Contoh: Matcha Latte" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate placeholder:text-muted-cocoa focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-dark-chocolate">Harga (Rp)</span>
+          <input type="number" inputmode="numeric" placeholder="15000" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate placeholder:text-muted-cocoa tabular-nums focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button type="button" onclick="toggleSheet(false)" class="min-h-[44px] rounded-DEFAULT bg-white border border-blue-veil text-dark-chocolate text-label-lg">Batal</button>
+          <button type="button" onclick="toggleSheet(false)" class="min-h-[44px] rounded-DEFAULT bg-dark-chocolate text-swiss-coffee text-label-lg">Simpan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom Action + Nav -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-swiss-coffee border-t border-blue-veil z-20">
+      <div class="px-page-margin pt-gutter-sm pb-gutter-sm">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleSheet(true)" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-dark-chocolate text-swiss-coffee font-body text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:opacity-90">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Tambah menu</span>
+        </button>
+      </div>
+
+      <nav aria-label="Navigasi utama" class="grid grid-cols-4 border-t border-blue-veil bg-white">
+        <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+          </svg>
+          <span class="text-label-sm">Order</span>
+        </a>
+        <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <path d="M8 11h8M8 15h5"></path>
+          </svg>
+          <span class="text-label-sm">Rekap</span>
+        </a>
+        <a href="#" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-hillside-grove text-dark-chocolate">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+          </svg>
+          <span class="text-label-sm font-bold text-dark-chocolate">Menu</span>
+        </a>
+        <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="text-label-sm">Atur</span>
+        </a>
+      </nav>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleSwitch(btn) {
+      var checked = btn.getAttribute('aria-checked') === 'true';
+      btn.setAttribute('aria-checked', String(!checked));
+      if (!checked) {
+        btn.className = 'w-12 h-7 shrink-0 rounded-full bg-hillside-grove p-0.5 inline-flex items-center justify-end transition-colors duration-state-change ease-state-change';
+      } else {
+        btn.className = 'w-12 h-7 shrink-0 rounded-full bg-blue-veil p-0.5 inline-flex items-center justify-start transition-colors duration-state-change ease-state-change';
+      }
+    }
+
+    function toggleSheet(open) {
+      var sheet = document.getElementById('add-menu-sheet');
+      if (open) {
+        sheet.classList.remove('hidden');
+      } else {
+        sheet.classList.add('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>
+
+<!-- Rekap Produksi -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekap Produksi — MoonSips Pre-Order</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swiss-coffee': '#f9f1e0',
+        'on-swiss-coffee': '#523c30',
+        'dark-chocolate': '#523c30',
+        'on-dark-chocolate': '#f9f1e0',
+        'hillside-grove': '#99a285',
+        'lemon-meringue': '#fff0bf',
+        'on-lemon-meringue': '#523c30',
+        'blue-veil': '#d2d8d6',
+        'on-blue-veil': '#523c30',
+        'muted-cocoa': '#7a6a5e',
+        'deep-grove': '#56614a',
+        'terracotta': '#9c4a32',
+        'white': '#ffffff',
+        'on-white': '#523c30',
+        'light-primary': '#523c30',
+        'light-on-primary': '#f9f1e0',
+        'light-surface': '#f9f1e0',
+        'light-on-surface': '#523c30',
+        'light-surface-card': '#ffffff',
+        'light-on-surface-card': '#523c30',
+        'light-outline': '#d2d8d6',
+        'light-error': '#9c4a32',
+        'light-on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-swiss-coffee text-dark-chocolate font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline italic text-headline-lg text-dark-chocolate">Rekap Produksi</h1>
+        <span class="text-label-sm text-muted-cocoa">PO Jumat 12 Des</span>
+      </div>
+      <p class="text-body-md text-muted-cocoa">Ringkasan jumlah botol yang perlu disiapkan.</p>
+    </header>
+
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Omzet & Paid vs Unpaid Split -->
+      <section class="rounded-md bg-lemon-meringue border border-blue-veil p-gutter-md flex flex-col gap-gutter-sm" aria-label="Ringkasan pembayaran">
+        <div class="flex items-baseline justify-between">
+          <span class="text-label-sm text-muted-cocoa">Total omzet</span>
+          <span class="text-label-sm text-dark-chocolate tabular-nums">14 order</span>
+        </div>
+        <p class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">Rp612.000</p>
+
+        <div class="pt-gutter-sm border-t border-blue-veil flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-body-md text-deep-grove font-medium">Sudah lunas (11 order)</span>
+            <span class="text-label-lg text-deep-grove tabular-nums">Rp476.000</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-body-md text-dark-chocolate">Belum bayar (3 order)</span>
+            <span class="text-label-lg text-dark-chocolate tabular-nums">Rp136.000</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Production List -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Jumlah per menu">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-body text-headline-md text-dark-chocolate">Jumlah per menu</h2>
+          <span class="text-label-sm text-muted-cocoa tabular-nums">Total 54 botol</span>
+        </div>
+
+        <div class="rounded-md bg-white border border-blue-veil divide-y divide-blue-veil">
+          <div class="px-gutter-md py-3.5 flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col">
+              <span class="text-label-lg text-dark-chocolate">Milktea</span>
+              <span class="text-label-sm text-muted-cocoa tabular-nums">Rp15.000 / botol</span>
+            </div>
+            <span class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">15</span>
+          </div>
+
+          <div class="px-gutter-md py-3.5 flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col">
+              <span class="text-label-lg text-dark-chocolate">Jamu Kunyit Asam</span>
+              <span class="text-label-sm text-muted-cocoa tabular-nums">Rp10.000 / botol</span>
+            </div>
+            <span class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">12</span>
+          </div>
+
+          <div class="px-gutter-md py-3.5 flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col">
+              <span class="text-label-lg text-dark-chocolate">Cendol</span>
+              <span class="text-label-sm text-muted-cocoa tabular-nums">Rp12.000 / botol</span>
+            </div>
+            <span class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">10</span>
+          </div>
+
+          <div class="px-gutter-md py-3.5 flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col">
+              <span class="text-label-lg text-dark-chocolate">Jamu Beras Kencur</span>
+              <span class="text-label-sm text-muted-cocoa tabular-nums">Rp10.000 / botol</span>
+            </div>
+            <span class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">9</span>
+          </div>
+
+          <div class="px-gutter-md py-3.5 flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col">
+              <span class="text-label-lg text-dark-chocolate">Milktea Large</span>
+              <span class="text-label-sm text-muted-cocoa tabular-nums">Rp20.000 / botol</span>
+            </div>
+            <span class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">8</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] grid grid-cols-4 border-t border-blue-veil bg-white z-20">
+      <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+          <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+        </svg>
+        <span class="text-label-sm">Order</span>
+      </a>
+      <a href="#" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-hillside-grove text-dark-chocolate">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <path d="M8 11h8M8 15h5"></path>
+        </svg>
+        <span class="text-label-sm font-bold text-dark-chocolate">Rekap</span>
+      </a>
+      <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+        </svg>
+        <span class="text-label-sm">Menu</span>
+      </a>
+      <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span class="text-label-sm">Atur</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
+
+<!-- Order Baru -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Baru — MoonSips Pre-Order</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swiss-coffee': '#f9f1e0',
+        'on-swiss-coffee': '#523c30',
+        'dark-chocolate': '#523c30',
+        'on-dark-chocolate': '#f9f1e0',
+        'hillside-grove': '#99a285',
+        'lemon-meringue': '#fff0bf',
+        'on-lemon-meringue': '#523c30',
+        'blue-veil': '#d2d8d6',
+        'on-blue-veil': '#523c30',
+        'muted-cocoa': '#7a6a5e',
+        'deep-grove': '#56614a',
+        'terracotta': '#9c4a32',
+        'white': '#ffffff',
+        'on-white': '#523c30',
+        'light-primary': '#523c30',
+        'light-on-primary': '#f9f1e0',
+        'light-surface': '#f9f1e0',
+        'light-on-surface': '#523c30',
+        'light-surface-card': '#ffffff',
+        'light-on-surface-card': '#523c30',
+        'light-outline': '#d2d8d6',
+        'light-error': '#9c4a32',
+        'light-on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-swiss-coffee text-dark-chocolate font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col relative pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center gap-gutter-sm">
+      <button type="button" aria-label="Kembali ke detail batch" class="w-[44px] h-[44px] -ml-2 rounded-DEFAULT text-dark-chocolate inline-flex items-center justify-center hover:bg-lemon-meringue">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+      <div class="flex flex-col">
+        <h1 class="font-headline italic text-headline-lg text-dark-chocolate">Order baru</h1>
+        <span class="text-label-sm text-muted-cocoa">PO Jumat 12 Des</span>
+      </div>
+    </header>
+
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Customer Details -->
+      <section class="rounded-md bg-white border border-blue-veil p-gutter-md flex flex-col gap-gutter-md" aria-label="Data pelanggan">
+        <div class="flex flex-col gap-gutter-xs relative">
+          <label for="customer-name" class="font-body text-label-md text-dark-chocolate">Nama pelanggan</label>
+          <input id="customer-name" type="text" value="Bu Sari" list="customer-suggestions" placeholder="Ketik nama pelanggan" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate placeholder:text-muted-cocoa focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">
+          <datalist id="customer-suggestions">
+            <option value="Bu Sari">
+            </option><option value="Mas Dika">
+            </option><option value="Mbak Rina">
+            </option><option value="Pak Hendra">
+            </option><option value="Teh Ayu">
+          </option></datalist>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button type="button" onclick="pickCustomer(&#39;Bu Sari&#39;, &#39;081234567890&#39;)" class="px-2.5 py-1 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate hover:bg-lemon-meringue">Bu Sari</button>
+            <button type="button" onclick="pickCustomer(&#39;Mas Dika&#39;, &#39;081398765432&#39;)" class="px-2.5 py-1 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate hover:bg-lemon-meringue">Mas Dika</button>
+            <button type="button" onclick="pickCustomer(&#39;Mbak Rina&#39;, &#39;085611223344&#39;)" class="px-2.5 py-1 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate hover:bg-lemon-meringue">Mbak Rina</button>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-md text-dark-chocolate">Nomor WhatsApp</span>
+          <input id="customer-wa" type="tel" inputmode="numeric" value="081234567890" placeholder="08xx" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate placeholder:text-muted-cocoa tabular-nums focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">
+        </label>
+      </section>
+
+      <!-- Menu Steppers -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Pilih minuman">
+        <h2 class="font-body text-headline-md text-dark-chocolate">Pilih menu</h2>
+
+        <div class="rounded-md bg-white border border-blue-veil divide-y divide-blue-veil">
+          <!-- Item 1 -->
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <p class="text-label-lg text-dark-chocolate">Jamu Kunyit Asam</p>
+              <p class="text-label-sm text-muted-cocoa tabular-nums">Rp10.000</p>
+            </div>
+            <div class="inline-flex items-center gap-gutter-xs shrink-0" role="group" aria-label="Jumlah Jamu Kunyit Asam">
+              <button type="button" onclick="stepItem(&#39;kunyit&#39;, -1, 10000)" aria-label="Kurangi Jamu Kunyit Asam" class="w-[44px] h-[44px] rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate inline-flex items-center justify-center hover:bg-lemon-meringue">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+              </button>
+              <span id="qty-kunyit" class="w-8 text-center text-label-lg text-dark-chocolate tabular-nums">0</span>
+              <button type="button" onclick="stepItem(&#39;kunyit&#39;, 1, 10000)" aria-label="Tambah Jamu Kunyit Asam" class="w-[44px] h-[44px] rounded-DEFAULT bg-dark-chocolate text-swiss-coffee inline-flex items-center justify-center hover:opacity-90">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <p class="text-label-lg text-dark-chocolate">Jamu Beras Kencur</p>
+              <p class="text-label-sm text-muted-cocoa tabular-nums">Rp10.000</p>
+            </div>
+            <div class="inline-flex items-center gap-gutter-xs shrink-0" role="group" aria-label="Jumlah Jamu Beras Kencur">
+              <button type="button" onclick="stepItem(&#39;kencur&#39;, -1, 10000)" aria-label="Kurangi Jamu Beras Kencur" class="w-[44px] h-[44px] rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate inline-flex items-center justify-center hover:bg-lemon-meringue">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+              </button>
+              <span id="qty-kencur" class="w-8 text-center text-label-lg text-dark-chocolate tabular-nums">0</span>
+              <button type="button" onclick="stepItem(&#39;kencur&#39;, 1, 10000)" aria-label="Tambah Jamu Beras Kencur" class="w-[44px] h-[44px] rounded-DEFAULT bg-dark-chocolate text-swiss-coffee inline-flex items-center justify-center hover:opacity-90">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <p class="text-label-lg text-dark-chocolate">Milktea</p>
+              <p class="text-label-sm text-muted-cocoa tabular-nums">Rp15.000</p>
+            </div>
+            <div class="inline-flex items-center gap-gutter-xs shrink-0" role="group" aria-label="Jumlah Milktea">
+              <button type="button" onclick="stepItem(&#39;milktea&#39;, -1, 15000)" aria-label="Kurangi Milktea" class="w-[44px] h-[44px] rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate inline-flex items-center justify-center hover:bg-lemon-meringue">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+              </button>
+              <span id="qty-milktea" class="w-8 text-center text-label-lg text-dark-chocolate tabular-nums">2</span>
+              <button type="button" onclick="stepItem(&#39;milktea&#39;, 1, 15000)" aria-label="Tambah Milktea" class="w-[44px] h-[44px] rounded-DEFAULT bg-dark-chocolate text-swiss-coffee inline-flex items-center justify-center hover:opacity-90">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <p class="text-label-lg text-dark-chocolate">Milktea Large</p>
+              <p class="text-label-sm text-muted-cocoa tabular-nums">Rp20.000</p>
+            </div>
+            <div class="inline-flex items-center gap-gutter-xs shrink-0" role="group" aria-label="Jumlah Milktea Large">
+              <button type="button" onclick="stepItem(&#39;milkteaLg&#39;, -1, 20000)" aria-label="Kurangi Milktea Large" class="w-[44px] h-[44px] rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate inline-flex items-center justify-center hover:bg-lemon-meringue">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+              </button>
+              <span id="qty-milkteaLg" class="w-8 text-center text-label-lg text-dark-chocolate tabular-nums">0</span>
+              <button type="button" onclick="stepItem(&#39;milkteaLg&#39;, 1, 20000)" aria-label="Tambah Milktea Large" class="w-[44px] h-[44px] rounded-DEFAULT bg-dark-chocolate text-swiss-coffee inline-flex items-center justify-center hover:opacity-90">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <p class="text-label-lg text-dark-chocolate">Cendol</p>
+              <p class="text-label-sm text-muted-cocoa tabular-nums">Rp12.000</p>
+            </div>
+            <div class="inline-flex items-center gap-gutter-xs shrink-0" role="group" aria-label="Jumlah Cendol">
+              <button type="button" onclick="stepItem(&#39;cendol&#39;, -1, 12000)" aria-label="Kurangi Cendol" class="w-[44px] h-[44px] rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate inline-flex items-center justify-center hover:bg-lemon-meringue">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+              </button>
+              <span id="qty-cendol" class="w-8 text-center text-label-lg text-dark-chocolate tabular-nums">1</span>
+              <button type="button" onclick="stepItem(&#39;cendol&#39;, 1, 12000)" aria-label="Tambah Cendol" class="w-[44px] h-[44px] rounded-DEFAULT bg-dark-chocolate text-swiss-coffee inline-flex items-center justify-center hover:opacity-90">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ongkir & Note -->
+      <section class="rounded-md bg-white border border-blue-veil p-gutter-md flex flex-col gap-gutter-md" aria-label="Ongkir dan catatan">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-md text-dark-chocolate">Ongkir (Rp)</span>
+          <input id="ongkir-input" type="number" inputmode="numeric" value="5000" placeholder="0" oninput="recalcTotal()" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate placeholder:text-muted-cocoa tabular-nums focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-md text-dark-chocolate">Catatan (opsional)</span>
+          <input type="text" placeholder="Contoh: Es terpisah, antar sore" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate placeholder:text-muted-cocoa focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">
+        </label>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t border-blue-veil px-page-margin py-3 flex items-center justify-between gap-gutter-md z-20">
+      <div class="flex flex-col">
+        <span class="text-label-sm text-muted-cocoa">Total</span>
+        <span id="live-total" class="font-headline italic text-headline-lg text-dark-chocolate tabular-nums">Rp47.000</span>
+      </div>
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-[44px] px-gutter-xl py-gutter-sm rounded-DEFAULT bg-dark-chocolate text-swiss-coffee font-body text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:opacity-90">
+        <span data-design-text-token="label-lg">Simpan</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    var prices = { kunyit: 10000, kencur: 10000, milktea: 15000, milkteaLg: 20000, cendol: 12000 };
+    var qtys = { kunyit: 0, kencur: 0, milktea: 2, milkteaLg: 0, cendol: 1 };
+
+    function formatRp(num) {
+      return 'Rp' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function stepItem(key, delta) {
+      qtys[key] = Math.max(0, qtys[key] + delta);
+      document.getElementById('qty-' + key).textContent = qtys[key];
+      recalcTotal();
+    }
+
+    function recalcTotal() {
+      var sum = 0;
+      for (var k in qtys) {
+        sum += qtys[k] * prices[k];
+      }
+      var ongkir = parseInt(document.getElementById('ongkir-input').value || '0', 10);
+      if (isNaN(ongkir) || ongkir < 0) ongkir = 0;
+      document.getElementById('live-total').textContent = formatRp(sum + ongkir);
+    }
+
+    function pickCustomer(name, wa) {
+      document.getElementById('customer-name').value = name;
+      document.getElementById('customer-wa').value = wa;
+    }
+  </script>
+
+
+</body></html>
+
+<!-- Detail Batch (Desktop) -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Batch (Desktop) — MoonSips Pre-Order</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swiss-coffee': '#f9f1e0',
+        'on-swiss-coffee': '#523c30',
+        'dark-chocolate': '#523c30',
+        'on-dark-chocolate': '#f9f1e0',
+        'hillside-grove': '#99a285',
+        'lemon-meringue': '#fff0bf',
+        'on-lemon-meringue': '#523c30',
+        'blue-veil': '#d2d8d6',
+        'on-blue-veil': '#523c30',
+        'muted-cocoa': '#7a6a5e',
+        'deep-grove': '#56614a',
+        'terracotta': '#9c4a32',
+        'white': '#ffffff',
+        'on-white': '#523c30',
+        'light-primary': '#523c30',
+        'light-on-primary': '#f9f1e0',
+        'light-surface': '#f9f1e0',
+        'light-on-surface': '#523c30',
+        'light-surface-card': '#ffffff',
+        'light-on-surface-card': '#523c30',
+        'light-outline': '#d2d8d6',
+        'light-error': '#9c4a32',
+        'light-on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-swiss-coffee text-dark-chocolate font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-blue-veil">
+      <div class="max-w-[1080px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <div class="flex items-center gap-2">
+            <svg class="w-6 h-6 text-dark-chocolate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="font-headline italic text-headline-lg text-dark-chocolate">MoonSips</span>
+          </div>
+
+          <nav aria-label="Navigasi desktop" class="flex items-center gap-gutter-lg">
+            <a href="#" aria-current="page" class="text-label-lg text-dark-chocolate border-b-2 border-hillside-grove py-1">Order</a>
+            <a href="#" class="text-body-md text-muted-cocoa hover:text-dark-chocolate py-1">Rekap</a>
+            <a href="#" class="text-body-md text-muted-cocoa hover:text-dark-chocolate py-1">Menu</a>
+            <a href="#" class="text-body-md text-muted-cocoa hover:text-dark-chocolate py-1">Pengaturan</a>
+          </nav>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[44px] px-gutter-md py-gutter-xs rounded-DEFAULT bg-dark-chocolate text-swiss-coffee font-body text-label-lg inline-flex items-center justify-center gap-gutter-sm shrink-0 hover:opacity-90">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Order baru</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Layout -->
+    <main class="max-w-[1080px] w-full mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Column: Batch Header, Filters, Order List -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <h1 class="font-headline italic text-display-lg text-dark-chocolate">PO Jumat 12 Des</h1>
+            <span data-component-id="badge-batch-buka" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full border border-hillside-grove bg-transparent text-deep-grove font-body text-label-md">
+              <span data-design-text-token="label-md">Buka</span>
+            </span>
+          </div>
+          <span class="text-body-md text-muted-cocoa">Kirim Jumat, 12 Des</span>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex items-center gap-gutter-sm" role="group" aria-label="Filter status pembayaran">
+          <button type="button" aria-pressed="true" class="min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-hillside-grove text-dark-chocolate font-body text-label-md">Semua (14)</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-white border border-blue-veil text-dark-chocolate font-body text-label-md hover:bg-lemon-meringue">Belum bayar (3)</button>
+          <button type="button" aria-pressed="false" class="min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-white border border-blue-veil text-dark-chocolate font-body text-label-md hover:bg-lemon-meringue">Lunas (11)</button>
+        </div>
+
+        <!-- Order Cards -->
+        <section class="flex flex-col gap-gutter-sm" aria-label="Daftar order">
+          <article class="rounded-md bg-white border border-blue-veil p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="text-label-lg text-dark-chocolate">Bu Sari</h2>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lemon-meringue text-dark-chocolate text-label-md">Belum bayar</span>
+              </div>
+              <p class="text-label-sm text-muted-cocoa">Milktea ×2, Cendol ×1</p>
+            </div>
+            <div class="flex items-center gap-gutter-md shrink-0">
+              <span class="text-label-lg text-dark-chocolate tabular-nums">Rp42.000</span>
+              <button type="button" aria-label="Kirim tagihan ke Bu Sari" class="min-h-[44px] px-3.5 rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate text-label-md inline-flex items-center gap-2 hover:bg-lemon-meringue">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>Kirim tagihan</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-white border border-blue-veil p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="text-label-lg text-dark-chocolate">Mas Dika</h2>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lemon-meringue text-dark-chocolate text-label-md">Belum bayar</span>
+              </div>
+              <p class="text-label-sm text-muted-cocoa">Jamu Kunyit Asam ×3, Milktea Large ×1</p>
+            </div>
+            <div class="flex items-center gap-gutter-md shrink-0">
+              <span class="text-label-lg text-dark-chocolate tabular-nums">Rp50.000</span>
+              <button type="button" aria-label="Kirim tagihan ke Mas Dika" class="min-h-[44px] px-3.5 rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate text-label-md inline-flex items-center gap-2 hover:bg-lemon-meringue">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>Kirim tagihan</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-white border border-blue-veil p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="text-label-lg text-dark-chocolate">Mbak Rina</h2>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lemon-meringue text-dark-chocolate text-label-md">Belum bayar</span>
+              </div>
+              <p class="text-label-sm text-muted-cocoa">Cendol ×2, Jamu Beras Kencur ×2</p>
+            </div>
+            <div class="flex items-center gap-gutter-md shrink-0">
+              <span class="text-label-lg text-dark-chocolate tabular-nums">Rp44.000</span>
+              <button type="button" aria-label="Kirim tagihan ke Mbak Rina" class="min-h-[44px] px-3.5 rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate text-label-md inline-flex items-center gap-2 hover:bg-lemon-meringue">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>Kirim tagihan</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-white border border-blue-veil p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="text-label-lg text-dark-chocolate">Pak Hendra</h2>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-hillside-grove text-dark-chocolate text-label-md">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+                  <span>Lunas</span>
+                </span>
+              </div>
+              <p class="text-label-sm text-muted-cocoa">Milktea Large ×2, Jamu Kunyit Asam ×2</p>
+            </div>
+            <div class="flex items-center gap-gutter-md shrink-0">
+              <span class="text-label-lg text-dark-chocolate tabular-nums">Rp60.000</span>
+              <button type="button" aria-label="Kirim pesan WhatsApp ke Pak Hendra" class="w-[44px] h-[44px] rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate inline-flex items-center justify-center hover:bg-lemon-meringue">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-white border border-blue-veil p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="text-label-lg text-dark-chocolate">Teh Ayu</h2>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-hillside-grove text-dark-chocolate text-label-md">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+                  <span>Lunas</span>
+                </span>
+              </div>
+              <p class="text-label-sm text-muted-cocoa">Jamu Beras Kencur ×2, Milktea ×1</p>
+            </div>
+            <div class="flex items-center gap-gutter-md shrink-0">
+              <span class="text-label-lg text-dark-chocolate tabular-nums">Rp35.000</span>
+              <button type="button" aria-label="Kirim pesan WhatsApp ke Teh Ayu" class="w-[44px] h-[44px] rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate inline-flex items-center justify-center hover:bg-lemon-meringue">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              </button>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- Right Column: Lemon Summary & Quick Production Recap -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+        <article class="rounded-md bg-lemon-meringue border border-blue-veil p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-baseline justify-between">
+            <span class="text-label-sm text-muted-cocoa">Total omzet</span>
+            <span class="text-label-sm text-dark-chocolate tabular-nums">14 order</span>
+          </div>
+          <p class="font-headline italic text-display-lg text-dark-chocolate tabular-nums">Rp612.000</p>
+          <div class="pt-gutter-sm border-t border-blue-veil flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="text-label-md text-dark-chocolate tabular-nums">3 belum bayar</span>
+              <span class="text-label-sm text-dark-chocolate tabular-nums">Rp136.000</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-label-sm text-deep-grove tabular-nums">11 lunas</span>
+              <span class="text-label-sm text-deep-grove tabular-nums">Rp476.000</span>
+            </div>
+          </div>
+        </article>
+
+        <section class="rounded-md bg-white border border-blue-veil p-gutter-md flex flex-col gap-gutter-sm" aria-label="Ringkasan produksi">
+          <div class="flex items-baseline justify-between">
+            <h2 class="text-headline-md text-dark-chocolate">Rekap produksi</h2>
+            <span class="text-label-sm text-muted-cocoa tabular-nums">54 botol</span>
+          </div>
+          <div class="divide-y divide-blue-veil">
+            <div class="py-2 flex items-center justify-between">
+              <span class="text-body-md text-dark-chocolate">Milktea</span>
+              <span class="text-label-lg text-dark-chocolate tabular-nums">15</span>
+            </div>
+            <div class="py-2 flex items-center justify-between">
+              <span class="text-body-md text-dark-chocolate">Jamu Kunyit Asam</span>
+              <span class="text-label-lg text-dark-chocolate tabular-nums">12</span>
+            </div>
+            <div class="py-2 flex items-center justify-between">
+              <span class="text-body-md text-dark-chocolate">Cendol</span>
+              <span class="text-label-lg text-dark-chocolate tabular-nums">10</span>
+            </div>
+            <div class="py-2 flex items-center justify-between">
+              <span class="text-body-md text-dark-chocolate">Jamu Beras Kencur</span>
+              <span class="text-label-lg text-dark-chocolate tabular-nums">9</span>
+            </div>
+            <div class="py-2 flex items-center justify-between">
+              <span class="text-body-md text-dark-chocolate">Milktea Large</span>
+              <span class="text-label-lg text-dark-chocolate tabular-nums">8</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+    </main>
+
+  </div>
+
+
+</body></html>
+
+<!-- MoonSips — Mini Style Guide -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoonSips — Mini Style Guide</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swiss-coffee': '#f9f1e0',
+        'on-swiss-coffee': '#523c30',
+        'dark-chocolate': '#523c30',
+        'on-dark-chocolate': '#f9f1e0',
+        'hillside-grove': '#99a285',
+        'lemon-meringue': '#fff0bf',
+        'on-lemon-meringue': '#523c30',
+        'blue-veil': '#d2d8d6',
+        'on-blue-veil': '#523c30',
+        'muted-cocoa': '#7a6a5e',
+        'deep-grove': '#56614a',
+        'terracotta': '#9c4a32',
+        'white': '#ffffff',
+        'on-white': '#523c30',
+        'light-primary': '#523c30',
+        'light-on-primary': '#f9f1e0',
+        'light-surface': '#f9f1e0',
+        'light-on-surface': '#523c30',
+        'light-surface-card': '#ffffff',
+        'light-on-surface-card': '#523c30',
+        'light-outline': '#d2d8d6',
+        'light-error': '#9c4a32',
+        'light-on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-swiss-coffee text-dark-chocolate font-body p-gutter-xl">
+  <div class="max-w-[920px] mx-auto flex flex-col gap-gutter-xl">
+
+    <!-- Header -->
+    <header class="border-b border-blue-veil pb-gutter-md flex items-baseline justify-between gap-gutter-md">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-6 h-6 text-dark-chocolate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <h1 class="font-headline italic text-display-lg-mobile text-dark-chocolate">MoonSips — Mini Style Guide</h1>
+      </div>
+      <span class="text-label-sm text-muted-cocoa">Grid 8px · Padding 16px · Radius 12px / 10px / Pill</span>
+    </header>
+
+    <!-- 1. Color Palette -->
+    <section class="flex flex-col gap-gutter-md">
+      <h2 class="text-headline-md text-dark-chocolate">Palet Warna</h2>
+      <div class="grid grid-cols-3 gap-gutter-md">
+        <div class="rounded-md bg-white border border-blue-veil p-3 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-DEFAULT bg-swiss-coffee border border-blue-veil shrink-0"></div>
+          <div>
+            <p class="text-label-md text-dark-chocolate">Swiss Coffee</p>
+            <p class="text-label-sm text-muted-cocoa tabular-nums">#f9f1e0 · Latar halaman</p>
+          </div>
+        </div>
+        <div class="rounded-md bg-white border border-blue-veil p-3 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-DEFAULT bg-dark-chocolate shrink-0"></div>
+          <div>
+            <p class="text-label-md text-dark-chocolate">Dark Chocolate</p>
+            <p class="text-label-sm text-muted-cocoa tabular-nums">#523c30 · Teks &amp; tombol</p>
+          </div>
+        </div>
+        <div class="rounded-md bg-white border border-blue-veil p-3 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-DEFAULT bg-hillside-grove shrink-0"></div>
+          <div>
+            <p class="text-label-md text-dark-chocolate">Hillside Grove</p>
+            <p class="text-label-sm text-muted-cocoa tabular-nums">#99a285 · Lunas &amp; chip</p>
+          </div>
+        </div>
+        <div class="rounded-md bg-white border border-blue-veil p-3 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-DEFAULT bg-lemon-meringue border border-blue-veil shrink-0"></div>
+          <div>
+            <p class="text-label-md text-dark-chocolate">Lemon Meringue</p>
+            <p class="text-label-sm text-muted-cocoa tabular-nums">#fff0bf · Sorotan &amp; omzet</p>
+          </div>
+        </div>
+        <div class="rounded-md bg-white border border-blue-veil p-3 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-DEFAULT bg-blue-veil shrink-0"></div>
+          <div>
+            <p class="text-label-md text-dark-chocolate">Blue Veil</p>
+            <p class="text-label-sm text-muted-cocoa tabular-nums">#d2d8d6 · Garis &amp; nonaktif</p>
+          </div>
+        </div>
+        <div class="rounded-md bg-white border border-blue-veil p-3 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-DEFAULT bg-terracotta shrink-0"></div>
+          <div>
+            <p class="text-label-md text-dark-chocolate">Terracotta / Muted / Deep</p>
+            <p class="text-label-sm text-muted-cocoa tabular-nums">#9c4a32 · #7a6a5e · #56614a</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Typography & Scale -->
+    <section class="rounded-md bg-white border border-blue-veil p-gutter-md grid grid-cols-2 gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm">
+        <h2 class="text-headline-md text-dark-chocolate">Tipografi</h2>
+        <p class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">Cormorant Garamond Italic — Rp612.000</p>
+        <p class="font-headline italic text-headline-lg text-dark-chocolate">Judul Halaman (24/28) — PO Jumat 12 Des</p>
+        <p class="text-headline-md text-dark-chocolate">Judul Bagian (18/24) — Plus Jakarta Sans</p>
+        <p class="text-body-md text-dark-chocolate">Teks Isi (15/22) — Angka tabular 14 order, Rp47.000</p>
+        <p class="text-label-sm text-muted-cocoa">Keterangan (13/18) — Ukuran minimum 13px</p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h2 class="text-headline-md text-dark-chocolate">Status &amp; Pill</h2>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-lemon-meringue text-dark-chocolate text-label-md">Belum bayar</span>
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-hillside-grove text-dark-chocolate text-label-md">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+            <span>Lunas</span>
+          </span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full border border-hillside-grove text-deep-grove text-label-md">Buka</span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-veil text-muted-cocoa text-label-md">Ditutup</span>
+        </div>
+
+        <h2 class="text-headline-md text-dark-chocolate mt-gutter-sm">Tombol (≥44px)</h2>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" class="min-h-[44px] px-4 rounded-DEFAULT bg-dark-chocolate text-swiss-coffee text-label-lg">Simpan</button>
+          <button type="button" class="min-h-[44px] px-4 rounded-DEFAULT bg-white border border-blue-veil text-dark-chocolate text-label-lg">Batal</button>
+          <button type="button" class="min-h-[44px] px-4 rounded-DEFAULT text-terracotta text-label-lg">Hapus order</button>
+          <button type="button" disabled class="min-h-[44px] px-4 rounded-DEFAULT bg-blue-veil text-dark-chocolate text-label-lg opacity-75">Nonaktif</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Inputs, Empty State, Toast & Interaction Notes -->
+    <section class="grid grid-cols-2 gap-gutter-lg">
+      <div class="rounded-md bg-white border border-blue-veil p-gutter-md flex flex-col gap-gutter-md">
+        <h2 class="text-headline-md text-dark-chocolate">Input States</h2>
+        <input type="text" value="Bu Sari" aria-label="Input normal" class="w-full min-h-[44px] px-3.5 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate">
+        <input type="text" value="Fokus aktif" aria-label="Input fokus" class="w-full min-h-[44px] px-3.5 rounded-DEFAULT bg-white border-2 border-dark-chocolate text-body-md text-dark-chocolate">
+        <div class="flex flex-col gap-1">
+          <input type="tel" value="0812" aria-label="Input error" class="w-full min-h-[44px] px-3.5 rounded-DEFAULT bg-white border-2 border-terracotta text-body-md text-dark-chocolate tabular-nums">
+          <span class="text-label-sm text-terracotta">Nomor WhatsApp minimal 10 digit</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="rounded-md bg-white border border-blue-veil p-gutter-md flex flex-col items-center text-center gap-2">
+          <svg class="w-8 h-8 text-dark-chocolate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <p class="text-body-md text-dark-chocolate">Belum ada order. Yuk catat yang pertama.</p>
+          <span class="text-label-sm text-muted-cocoa">Empty state batch baru</span>
+        </div>
+
+        <div class="rounded-DEFAULT bg-dark-chocolate text-swiss-coffee px-4 py-3 flex items-center justify-between gap-4">
+          <span class="text-label-md">Order Bu Sari ditandai lunas</span>
+          <span class="text-label-md text-lemon-meringue underline underline-offset-4">Urungkan</span>
+        </div>
+
+        <p class="text-label-sm text-muted-cocoa">
+          Catatan interaksi: ketuk ikon WA → buka WhatsApp dengan pesan tagihan terisi otomatis · ketuk badge &#34;Belum bayar&#34; → tandai lunas + munculkan toast Urungkan.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+
+</body></html>
+
+<!-- Detail Batch (Home) -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Batch — MoonSips Pre-Order</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swiss-coffee': '#f9f1e0',
+        'on-swiss-coffee': '#523c30',
+        'dark-chocolate': '#523c30',
+        'on-dark-chocolate': '#f9f1e0',
+        'hillside-grove': '#99a285',
+        'lemon-meringue': '#fff0bf',
+        'on-lemon-meringue': '#523c30',
+        'blue-veil': '#d2d8d6',
+        'on-blue-veil': '#523c30',
+        'muted-cocoa': '#7a6a5e',
+        'deep-grove': '#56614a',
+        'terracotta': '#9c4a32',
+        'white': '#ffffff',
+        'on-white': '#523c30',
+        'light-primary': '#523c30',
+        'light-on-primary': '#f9f1e0',
+        'light-surface': '#f9f1e0',
+        'light-on-surface': '#523c30',
+        'light-surface-card': '#ffffff',
+        'light-on-surface-card': '#523c30',
+        'light-outline': '#d2d8d6',
+        'light-error': '#9c4a32',
+        'light-on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-swiss-coffee text-dark-chocolate font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col relative pb-36" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-dark-chocolate shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="font-headline italic text-headline-md text-dark-chocolate">MoonSips</span>
+        </div>
+        <span data-component-id="badge-batch-buka" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full border border-hillside-grove bg-transparent text-deep-grove font-body text-label-md">
+          <span data-design-text-token="label-md">Buka</span>
+        </span>
+      </div>
+
+      <div class="flex items-baseline justify-between gap-gutter-sm">
+        <h1 class="font-headline italic text-headline-lg text-dark-chocolate">PO Jumat 12 Des</h1>
+        <span class="text-label-sm text-muted-cocoa shrink-0">Kirim Jumat, 12 Des</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-md">
+
+      <!-- Lemon Summary Card -->
+      <article data-component-id="card-summary" data-component-type="card" data-component-variant="filled" class="rounded-md bg-lemon-meringue border border-blue-veil p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="text-label-sm text-muted-cocoa">Total omzet</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-dark-chocolate tabular-nums">14 order</span>
+        </div>
+        <p data-design-text-token="display-lg-mobile" class="font-headline italic text-display-lg-mobile text-dark-chocolate tabular-nums">Rp612.000</p>
+        <div class="pt-gutter-xs border-t border-blue-veil flex items-center justify-between">
+          <span data-design-text-token="label-md" class="text-label-md text-dark-chocolate tabular-nums">3 belum bayar</span>
+          <span data-design-text-token="label-sm" class="text-label-sm text-deep-grove tabular-nums">11 lunas</span>
+        </div>
+      </article>
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto py-gutter-xs" role="group" aria-label="Filter status pembayaran">
+        <button data-filter="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" onclick="filterOrders(&#39;all&#39;, this)" class="min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-hillside-grove text-dark-chocolate font-body text-label-md inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Semua</span>
+        </button>
+
+        <button data-filter="unpaid" data-component-id="chip-filter-default" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" onclick="filterOrders(&#39;unpaid&#39;, this)" class="min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-white border border-blue-veil text-dark-chocolate font-body text-label-md inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change hover:bg-lemon-meringue">
+          <span data-design-text-token="label-md">Belum bayar</span>
+        </button>
+
+        <button data-filter="paid" data-component-id="chip-filter-default" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" onclick="filterOrders(&#39;paid&#39;, this)" class="min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-white border border-blue-veil text-dark-chocolate font-body text-label-md inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change hover:bg-lemon-meringue">
+          <span data-design-text-token="label-md">Lunas</span>
+        </button>
+      </div>
+
+      <!-- Order List -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Daftar order">
+        <!-- Row 1: Bu Sari (Belum bayar) -->
+        <article data-status="unpaid" data-component-id="card-order" data-component-type="card" data-component-variant="outlined" class="order-card rounded-md bg-white border border-blue-veil p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-dark-chocolate">Bu Sari</h2>
+              <button type="button" onclick="markPaid(&#39;Bu Sari&#39;)" aria-label="Tandai Bu Sari lunas" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lemon-meringue text-dark-chocolate text-label-md hover:opacity-90">
+                <span data-design-text-token="label-md">Belum bayar</span>
+              </button>
+            </div>
+            <p data-design-text-token="label-sm" class="text-label-sm text-muted-cocoa">Milktea ×2, Cendol ×1</p>
+            <p data-design-text-token="label-lg" class="font-body text-label-lg text-dark-chocolate tabular-nums">Rp42.000</p>
+          </div>
+          <button type="button" aria-label="Kirim tagihan ke Bu Sari" title="Kirim tagihan lewat WhatsApp" class="w-[44px] h-[44px] shrink-0 rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-lemon-meringue">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </button>
+        </article>
+
+        <!-- Row 2: Mas Dika (Belum bayar) -->
+        <article data-status="unpaid" data-component-id="card-order" data-component-type="card" data-component-variant="outlined" class="order-card rounded-md bg-white border border-blue-veil p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-dark-chocolate">Mas Dika</h2>
+              <button type="button" onclick="markPaid(&#39;Mas Dika&#39;)" aria-label="Tandai Mas Dika lunas" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lemon-meringue text-dark-chocolate text-label-md hover:opacity-90">
+                <span data-design-text-token="label-md">Belum bayar</span>
+              </button>
+            </div>
+            <p data-design-text-token="label-sm" class="text-label-sm text-muted-cocoa">Jamu Kunyit Asam ×3, Milktea Large ×1</p>
+            <p data-design-text-token="label-lg" class="font-body text-label-lg text-dark-chocolate tabular-nums">Rp50.000</p>
+          </div>
+          <button type="button" aria-label="Kirim tagihan ke Mas Dika" title="Kirim tagihan lewat WhatsApp" class="w-[44px] h-[44px] shrink-0 rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-lemon-meringue">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </button>
+        </article>
+
+        <!-- Row 3: Mbak Rina (Belum bayar) -->
+        <article data-status="unpaid" data-component-id="card-order" data-component-type="card" data-component-variant="outlined" class="order-card rounded-md bg-white border border-blue-veil p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-dark-chocolate">Mbak Rina</h2>
+              <button type="button" onclick="markPaid(&#39;Mbak Rina&#39;)" aria-label="Tandai Mbak Rina lunas" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lemon-meringue text-dark-chocolate text-label-md hover:opacity-90">
+                <span data-design-text-token="label-md">Belum bayar</span>
+              </button>
+            </div>
+            <p data-design-text-token="label-sm" class="text-label-sm text-muted-cocoa">Cendol ×2, Jamu Beras Kencur ×2</p>
+            <p data-design-text-token="label-lg" class="font-body text-label-lg text-dark-chocolate tabular-nums">Rp44.000</p>
+          </div>
+          <button type="button" aria-label="Kirim tagihan ke Mbak Rina" title="Kirim tagihan lewat WhatsApp" class="w-[44px] h-[44px] shrink-0 rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-lemon-meringue">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </button>
+        </article>
+
+        <!-- Row 4: Pak Hendra (Lunas) -->
+        <article data-status="paid" data-component-id="card-order" data-component-type="card" data-component-variant="outlined" class="order-card rounded-md bg-white border border-blue-veil p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-dark-chocolate">Pak Hendra</h2>
+              <span data-component-id="badge-lunas" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-hillside-grove text-dark-chocolate font-body text-label-md">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5"></path>
+                </svg>
+                <span data-design-text-token="label-md">Lunas</span>
+              </span>
+            </div>
+            <p data-design-text-token="label-sm" class="text-label-sm text-muted-cocoa">Milktea Large ×2, Jamu Kunyit Asam ×2</p>
+            <p data-design-text-token="label-lg" class="font-body text-label-lg text-dark-chocolate tabular-nums">Rp60.000</p>
+          </div>
+          <button type="button" aria-label="Kirim pesan WhatsApp ke Pak Hendra" class="w-[44px] h-[44px] shrink-0 rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-lemon-meringue">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </button>
+        </article>
+
+        <!-- Row 5: Teh Ayu (Lunas) -->
+        <article data-status="paid" data-component-id="card-order" data-component-type="card" data-component-variant="outlined" class="order-card rounded-md bg-white border border-blue-veil p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-dark-chocolate">Teh Ayu</h2>
+              <span data-component-id="badge-lunas" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-hillside-grove text-dark-chocolate font-body text-label-md">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5"></path>
+                </svg>
+                <span data-design-text-token="label-md">Lunas</span>
+              </span>
+            </div>
+            <p data-design-text-token="label-sm" class="text-label-sm text-muted-cocoa">Jamu Beras Kencur ×2, Milktea ×1</p>
+            <p data-design-text-token="label-lg" class="font-body text-label-lg text-dark-chocolate tabular-nums">Rp35.000</p>
+          </div>
+          <button type="button" aria-label="Kirim pesan WhatsApp ke Teh Ayu" class="w-[44px] h-[44px] shrink-0 rounded-DEFAULT bg-swiss-coffee border border-blue-veil text-dark-chocolate inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-lemon-meringue">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </button>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Toast Notification (hidden by default, shown on marking paid) -->
+    <div id="paid-toast" class="hidden fixed bottom-32 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-30">
+      <div role="status" aria-live="polite" data-component-id="toast-success" data-component-type="toast" data-component-variant="success" class="rounded-DEFAULT bg-dark-chocolate text-swiss-coffee px-gutter-md py-3 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <svg class="w-5 h-5 shrink-0 text-lemon-meringue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5"></path>
+          </svg>
+          <span id="toast-message" data-design-text-token="label-md" class="font-body text-label-md text-swiss-coffee">Order Bu Sari ditandai lunas</span>
+        </div>
+        <button type="button" onclick="hideToast()" class="shrink-0 font-body text-label-md text-lemon-meringue underline underline-offset-4">
+          <span data-design-text-token="label-md">Urungkan</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom Action + Nav -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-swiss-coffee border-t border-blue-veil z-20">
+      <div class="px-page-margin pt-gutter-sm pb-gutter-sm">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-dark-chocolate text-swiss-coffee font-body text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:opacity-90">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Order baru</span>
+        </button>
+      </div>
+
+      <nav aria-label="Navigasi utama" class="grid grid-cols-4 border-t border-blue-veil bg-white">
+        <a href="#" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-hillside-grove text-dark-chocolate">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+          </svg>
+          <span class="text-label-sm font-bold text-dark-chocolate">Order</span>
+        </a>
+        <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <path d="M8 11h8M8 15h5"></path>
+          </svg>
+          <span class="text-label-sm">Rekap</span>
+        </a>
+        <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+          </svg>
+          <span class="text-label-sm">Menu</span>
+        </a>
+        <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="text-label-sm">Atur</span>
+        </a>
+      </nav>
+    </div>
+
+  </div>
+
+  <script>
+    function filterOrders(status, btn) {
+      document.querySelectorAll('[data-filter]').forEach(function (el) {
+        el.setAttribute('aria-pressed', 'false');
+        el.className = 'min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-white border border-blue-veil text-dark-chocolate font-body text-label-md inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change hover:bg-lemon-meringue';
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.className = 'min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-hillside-grove text-dark-chocolate font-body text-label-md inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change';
+
+      document.querySelectorAll('.order-card').forEach(function (card) {
+        if (status === 'all' || card.getAttribute('data-status') === status) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function markPaid(name) {
+      var toast = document.getElementById('paid-toast');
+      var msg = document.getElementById('toast-message');
+      msg.textContent = 'Order ' + name + ' ditandai lunas';
+      toast.classList.remove('hidden');
+    }
+
+    function hideToast() {
+      document.getElementById('paid-toast').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>
+
+<!-- Login -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — MoonSips Pre-Order</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swiss-coffee': '#f9f1e0',
+        'on-swiss-coffee': '#523c30',
+        'dark-chocolate': '#523c30',
+        'on-dark-chocolate': '#f9f1e0',
+        'hillside-grove': '#99a285',
+        'lemon-meringue': '#fff0bf',
+        'on-lemon-meringue': '#523c30',
+        'blue-veil': '#d2d8d6',
+        'on-blue-veil': '#523c30',
+        'muted-cocoa': '#7a6a5e',
+        'deep-grove': '#56614a',
+        'terracotta': '#9c4a32',
+        'white': '#ffffff',
+        'on-white': '#523c30',
+        'light-primary': '#523c30',
+        'light-on-primary': '#f9f1e0',
+        'light-surface': '#f9f1e0',
+        'light-on-surface': '#523c30',
+        'light-surface-card': '#ffffff',
+        'light-on-surface-card': '#523c30',
+        'light-outline': '#d2d8d6',
+        'light-error': '#9c4a32',
+        'light-on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-swiss-coffee text-dark-chocolate font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin py-gutter-xl flex flex-col justify-center gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="flex flex-col items-center text-center gap-gutter-sm">
+      <div class="flex items-center justify-center gap-2.5">
+        <svg class="w-7 h-7 text-dark-chocolate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <h1 class="font-headline italic text-display-lg-mobile text-dark-chocolate tracking-tight">MoonSips</h1>
+      </div>
+      <p class="text-body-md text-muted-cocoa">Catatan pre-order minuman rumahan</p>
+    </header>
+
+    <section class="rounded-md bg-white border border-blue-veil p-gutter-lg flex flex-col gap-gutter-lg">
+      <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+        <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-dark-chocolate">Kata sandi</span>
+          <input type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate placeholder:text-muted-cocoa focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">
+        </label>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-dark-chocolate text-swiss-coffee font-body text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-chocolate focus-visible:ring-offset-2 focus-visible:ring-offset-white">
+          <span data-design-text-token="label-lg">Masuk</span>
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+
+</body></html>

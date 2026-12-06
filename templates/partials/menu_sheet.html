@@ -1,0 +1,55 @@
+{#-
+  Bottom sheet "Tambah menu" / "Atur menu & ukuran". Butuh variabel `s` (Sheet).
+  Setiap baris ukuran = 3 field berulang: size_id (tersembunyi; kosong untuk
+  ukuran baru), size_name, size_price. Server membacanya berurutan.
+-#}
+<dialog id="{{ s.dom_id }}" class="sheet" aria-labelledby="{{ s.dom_id }}-title" {% if s.open %}data-autoopen{% endif %}>
+  <form class="stack" method="post" action="{{ s.action }}">
+    <div class="row">
+      <h2 id="{{ s.dom_id }}-title" class="h-page">{{ s.title }}</h2>
+      <button type="button" class="btn btn-icon plain" data-close-dialog aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    {% if let Some(err) = s.error %}<p class="alert alert-error" role="alert">{{ err }}</p>{% endif %}
+    <label class="field">
+      <span>Nama menu</span>
+      <input class="input" name="name" value="{{ s.name }}" placeholder="Contoh: Matcha Latte" required maxlength="80">
+    </label>
+
+    <div class="stack-sm">
+      <div class="row">
+        <span class="label-md">Opsi ukuran &amp; harga</span>
+        <button type="button" class="link-btn" data-add-size>+ Tambah ukuran</button>
+      </div>
+      <div class="stack-xs" data-size-rows>
+        {% for r in s.rows %}
+        <div class="size-row">
+          <input type="hidden" name="size_id" value="{{ r.id }}">
+          <input class="input" name="size_name" value="{{ r.name }}" placeholder="Ukuran" aria-label="Nama ukuran" maxlength="30">
+          <input class="input num" name="size_price" value="{{ r.price }}" placeholder="Harga" aria-label="Harga ukuran" inputmode="numeric">
+          <button type="button" class="btn btn-icon plain danger" data-remove-size aria-label="Hapus ukuran">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        {% endfor %}
+      </div>
+      <template data-size-template>
+        <div class="size-row">
+          <input type="hidden" name="size_id" value="">
+          <input class="input" name="size_name" placeholder="Ukuran" aria-label="Nama ukuran" maxlength="30">
+          <input class="input num" name="size_price" placeholder="Harga" aria-label="Harga ukuran" inputmode="numeric">
+          <button type="button" class="btn btn-icon plain danger" data-remove-size aria-label="Hapus ukuran">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </template>
+      <p class="label-sm muted">Mengubah harga tidak mengubah order yang sudah tercatat. Ukuran yang dihapus tetap muncul di order lama.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button type="button" class="btn btn-secondary" data-close-dialog>Batal</button>
+      <button type="submit" class="btn btn-primary">Simpan</button>
+    </div>
+  </form>
+</dialog>

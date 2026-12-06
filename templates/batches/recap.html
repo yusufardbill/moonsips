@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% block title %}Rekap {{ batch.name }}{% endblock %}
+{% block content %}
+<main class="page">
+  <header class="header">
+    <div class="row-base">
+      <h1 class="h-page">Rekap Produksi</h1>
+      <a class="label-sm muted" href="/batches/{{ batch.id }}">{{ batch.name }}</a>
+    </div>
+    <p class="muted">Ringkasan jumlah botol yang perlu disiapkan.</p>
+  </header>
+
+  <section class="card card-lemon stack-sm" aria-label="Ringkasan pembayaran">
+    <div class="row-base">
+      <span class="label-sm muted">Total omzet</span>
+      <span class="label-sm num">{{ summary.order_count }} order</span>
+    </div>
+    <p class="big-num">{{ summary.revenue() }}</p>
+    <div class="divider stack-xs">
+      <div class="row grove">
+        <span style="font-weight:500">Sudah lunas ({{ summary.paid_count }} order)</span>
+        <span class="label-lg num">{{ summary.paid_total }}</span>
+      </div>
+      <div class="row">
+        <span>Belum bayar ({{ summary.unpaid_count }} order)</span>
+        <span class="label-lg num">{{ summary.unpaid_total }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack-sm" aria-label="Jumlah per menu">
+    <div class="row-base">
+      <h2 class="h-section">Jumlah per menu</h2>
+      <span class="label-sm muted num">Total {{ total_qty }} botol</span>
+    </div>
+    <div class="card card-list">
+      {% for r in recap %}
+      <div class="item row">
+        <div class="stack-xs">
+          <span class="label-lg">{{ r.name }}</span>
+          <span class="label-sm muted num">{{ r.price() }} / botol</span>
+        </div>
+        <span class="big-num">{{ r.qty }}</span>
+      </div>
+      {% else %}
+      <div class="item empty"><p class="muted">Belum ada order di batch ini.</p></div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block body %}
+<main class="page page-center" style="gap:32px">
+  <header class="stack-sm center">
+    <div class="h-display" style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;display:inline-flex">{% include "partials/moon.svg" %}</span>MoonSips</div>
+    <p class="muted">Catatan pre-order minuman rumahan</p>
+  </header>
+  <section class="card" style="padding:24px">
+    <form class="stack" method="post" action="/login">
+      {% if let Some(err) = error %}<p class="alert alert-error" role="alert">{{ err }}</p>{% endif %}
+      <label class="field">
+        <span>Kata sandi</span>
+        <input class="input" type="password" name="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required autofocus>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

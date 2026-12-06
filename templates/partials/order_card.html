@@ -1,0 +1,30 @@
+{#-
+  Kartu satu order. Butuh variabel `o` (OrderRow).
+  Tombol status memakai form POST biasa (jalan tanpa JS); htmx "membajak"
+  form itu supaya hanya kartu ini yang diganti tanpa reload halaman.
+-#}
+<article id="order-{{ o.id }}" class="card order-card">
+  <div class="grow stack-xs">
+    <div class="row wrap" style="justify-content:flex-start;gap:8px">
+      <a class="label-lg name" href="/orders/{{ o.id }}/edit">{{ o.customer_name }}</a>
+      <form class="inline-form" method="post" action="/orders/{{ o.id }}/paid"
+            hx-post="/orders/{{ o.id }}/paid" hx-target="#order-{{ o.id }}" hx-swap="outerHTML"
+            {% if o.paid %}hx-confirm="Ubah order {{ o.customer_name }} jadi belum bayar?"{% endif %}>
+        {% if o.paid %}
+        <button type="submit" class="pill pill-paid" aria-label="Lunas — ketuk untuk ubah jadi belum bayar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          Lunas
+        </button>
+        {% else %}
+        <button type="submit" class="pill pill-unpaid" aria-label="Tandai {{ o.customer_name }} lunas">Belum bayar</button>
+        {% endif %}
+      </form>
+    </div>
+    <p class="label-sm muted">{{ o.items_text }}</p>
+    <p class="label-lg num">{{ o.total }}</p>
+  </div>
+  <a class="btn btn-icon" href="/orders/{{ o.id }}/wa" target="_blank" rel="noopener"
+     aria-label="Kirim tagihan ke {{ o.customer_name }}" title="Kirim tagihan lewat WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  </a>
+</article>

@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Menu — MoonSips Pre-Order</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'swiss-coffee': '#f9f1e0',
+        'on-swiss-coffee': '#523c30',
+        'dark-chocolate': '#523c30',
+        'on-dark-chocolate': '#f9f1e0',
+        'hillside-grove': '#99a285',
+        'lemon-meringue': '#fff0bf',
+        'on-lemon-meringue': '#523c30',
+        'blue-veil': '#d2d8d6',
+        'on-blue-veil': '#523c30',
+        'muted-cocoa': '#7a6a5e',
+        'deep-grove': '#56614a',
+        'terracotta': '#9c4a32',
+        'white': '#ffffff',
+        'on-white': '#523c30',
+        'light-primary': '#523c30',
+        'light-on-primary': '#f9f1e0',
+        'light-surface': '#f9f1e0',
+        'light-on-surface': '#523c30',
+        'light-surface-card': '#ffffff',
+        'light-on-surface-card': '#523c30',
+        'light-outline': '#d2d8d6',
+        'light-error': '#9c4a32',
+        'light-on-error': '#ffffff',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-swiss-coffee text-dark-chocolate font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col relative pb-36" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-xs">
+      <h1 class="font-headline italic text-headline-lg text-dark-chocolate">Kelola Menu</h1>
+      <p class="text-body-md text-muted-cocoa">Atur minuman, opsi ukuran, dan harga untuk batch ini.</p>
+    </header>
+
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-md">
+
+      <section class="rounded-md bg-white border border-blue-veil divide-y divide-blue-veil" aria-label="Daftar menu">
+        <!-- Menu 1: Jamu Kunyit Asam -->
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0">
+              <p class="text-label-lg text-dark-chocolate">Jamu Kunyit Asam</p>
+              <p class="text-label-sm text-muted-cocoa tabular-nums">2 opsi ukuran</p>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Aktifkan Jamu Kunyit Asam" onclick="toggleSwitch(this)" class="w-12 h-7 shrink-0 rounded-full bg-hillside-grove p-0.5 inline-flex items-center justify-end transition-colors duration-state-change ease-state-change">
+              <span class="w-6 h-6 rounded-full bg-white border border-blue-veil block"></span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">250 ml · Rp10.000</span>
+              <span class="px-2.5 py-1 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">500 ml · Rp18.000</span>
+            </div>
+            <button type="button" onclick="openMenuSheet(&#39;Jamu Kunyit Asam&#39;, [{name:&#39;250 ml&#39;, price:10000},{name:&#39;500 ml&#39;, price:18000}])" class="text-label-sm font-semibold text-deep-grove underline underline-offset-4 hover:opacity-80">Atur ukuran</button>
+          </div>
+        </div>
+
+        <!-- Menu 2: Jamu Beras Kencur -->
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0">
+              <p class="text-label-lg text-dark-chocolate">Jamu Beras Kencur</p>
+              <p class="text-label-sm text-muted-cocoa tabular-nums">2 opsi ukuran</p>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Aktifkan Jamu Beras Kencur" onclick="toggleSwitch(this)" class="w-12 h-7 shrink-0 rounded-full bg-hillside-grove p-0.5 inline-flex items-center justify-end transition-colors duration-state-change ease-state-change">
+              <span class="w-6 h-6 rounded-full bg-white border border-blue-veil block"></span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">250 ml · Rp10.000</span>
+              <span class="px-2.5 py-1 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">500 ml · Rp18.000</span>
+            </div>
+            <button type="button" onclick="openMenuSheet(&#39;Jamu Beras Kencur&#39;, [{name:&#39;250 ml&#39;, price:10000},{name:&#39;500 ml&#39;, price:18000}])" class="text-label-sm font-semibold text-deep-grove underline underline-offset-4 hover:opacity-80">Atur ukuran</button>
+          </div>
+        </div>
+
+        <!-- Menu 3: Milktea -->
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0">
+              <p class="text-label-lg text-dark-chocolate">Milktea</p>
+              <p class="text-label-sm text-muted-cocoa tabular-nums">2 opsi ukuran</p>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Aktifkan Milktea" onclick="toggleSwitch(this)" class="w-12 h-7 shrink-0 rounded-full bg-hillside-grove p-0.5 inline-flex items-center justify-end transition-colors duration-state-change ease-state-change">
+              <span class="w-6 h-6 rounded-full bg-white border border-blue-veil block"></span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">Reguler · Rp15.000</span>
+              <span class="px-2.5 py-1 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">Large · Rp20.000</span>
+            </div>
+            <button type="button" onclick="openMenuSheet(&#39;Milktea&#39;, [{name:&#39;Reguler&#39;, price:15000},{name:&#39;Large&#39;, price:20000}])" class="text-label-sm font-semibold text-deep-grove underline underline-offset-4 hover:opacity-80">Atur ukuran</button>
+          </div>
+        </div>
+
+        <!-- Menu 4: Cendol -->
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0">
+              <p class="text-label-lg text-dark-chocolate">Cendol</p>
+              <p class="text-label-sm text-muted-cocoa tabular-nums">1 opsi ukuran</p>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Aktifkan Cendol" onclick="toggleSwitch(this)" class="w-12 h-7 shrink-0 rounded-full bg-hillside-grove p-0.5 inline-flex items-center justify-end transition-colors duration-state-change ease-state-change">
+              <span class="w-6 h-6 rounded-full bg-white border border-blue-veil block"></span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-dark-chocolate tabular-nums">Reguler · Rp12.000</span>
+            </div>
+            <button type="button" onclick="openMenuSheet(&#39;Cendol&#39;, [{name:&#39;Reguler&#39;, price:12000}])" class="text-label-sm font-semibold text-deep-grove underline underline-offset-4 hover:opacity-80">Atur ukuran</button>
+          </div>
+        </div>
+
+        <!-- Menu 5 (Inactive example) -->
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0">
+              <p class="text-label-lg text-muted-cocoa">Es Kopi Susu Gula Aren</p>
+              <p class="text-label-sm text-muted-cocoa tabular-nums">2 opsi ukuran</p>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Aktifkan Es Kopi Susu Gula Aren" onclick="toggleSwitch(this)" class="w-12 h-7 shrink-0 rounded-full bg-blue-veil p-0.5 inline-flex items-center justify-start transition-colors duration-state-change ease-state-change">
+              <span class="w-6 h-6 rounded-full bg-white block"></span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-muted-cocoa tabular-nums">250 ml · Rp18.000</span>
+              <span class="px-2.5 py-1 rounded-full bg-swiss-coffee border border-blue-veil text-label-sm text-muted-cocoa tabular-nums">1 L · Rp55.000</span>
+            </div>
+            <button type="button" onclick="openMenuSheet(&#39;Es Kopi Susu Gula Aren&#39;, [{name:&#39;250 ml&#39;, price:18000},{name:&#39;1 L&#39;, price:55000}])" class="text-label-sm font-semibold text-muted-cocoa underline underline-offset-4 hover:text-dark-chocolate">Atur ukuran</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Add / Edit Menu & Size Options Bottom Sheet -->
+    <div id="add-menu-sheet" class="hidden fixed inset-0 z-30 flex items-end justify-center bg-dark-chocolate/40">
+      <div class="w-full max-w-[390px] rounded-t-xl bg-swiss-coffee border-t border-blue-veil p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="sheet-title" class="font-headline italic text-headline-lg text-dark-chocolate">Atur menu &amp; ukuran</h2>
+          <button type="button" onclick="toggleSheet(false)" aria-label="Tutup" class="w-[44px] h-[44px] rounded-DEFAULT text-dark-chocolate inline-flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-md text-dark-chocolate">Nama menu</span>
+          <input id="sheet-menu-name" type="text" value="Milktea" placeholder="Contoh: Matcha Latte" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate placeholder:text-muted-cocoa focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">
+        </label>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-label-md text-dark-chocolate">Opsi ukuran &amp; harga</span>
+            <button type="button" onclick="addSizeRow(&#39;&#39;, &#39;&#39;)" class="text-label-sm font-semibold text-deep-grove hover:opacity-80">+ Tambah ukuran</button>
+          </div>
+
+          <div id="size-rows" class="flex flex-col gap-gutter-xs">
+            <div class="grid grid-cols-12 gap-gutter-xs items-center">
+              <input type="text" value="Reguler" placeholder="Ukuran" aria-label="Nama ukuran" class="col-span-5 min-h-[44px] px-3 py-2 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">
+              <input type="number" inputmode="numeric" value="15000" placeholder="Harga" aria-label="Harga ukuran" class="col-span-5 min-h-[44px] px-3 py-2 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate tabular-nums focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">
+              <button type="button" onclick="this.parentElement.remove()" aria-label="Hapus ukuran" class="col-span-2 min-h-[44px] rounded-DEFAULT text-terracotta inline-flex items-center justify-center hover:bg-white">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+              </button>
+            </div>
+            <div class="grid grid-cols-12 gap-gutter-xs items-center">
+              <input type="text" value="Large" placeholder="Ukuran" aria-label="Nama ukuran" class="col-span-5 min-h-[44px] px-3 py-2 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">
+              <input type="number" inputmode="numeric" value="20000" placeholder="Harga" aria-label="Harga ukuran" class="col-span-5 min-h-[44px] px-3 py-2 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate tabular-nums focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">
+              <button type="button" onclick="this.parentElement.remove()" aria-label="Hapus ukuran" class="col-span-2 min-h-[44px] rounded-DEFAULT text-terracotta inline-flex items-center justify-center hover:bg-white">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button type="button" onclick="toggleSheet(false)" class="min-h-[44px] rounded-DEFAULT bg-white border border-blue-veil text-dark-chocolate text-label-lg">Batal</button>
+          <button type="button" onclick="toggleSheet(false)" class="min-h-[44px] rounded-DEFAULT bg-dark-chocolate text-swiss-coffee text-label-lg">Simpan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom Action + Nav -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-swiss-coffee border-t border-blue-veil z-20">
+      <div class="px-page-margin pt-gutter-sm pb-gutter-sm">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openMenuSheet(&#39;&#39;, [{name:&#39;Reguler&#39;, price:&#39;&#39;}])" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-dark-chocolate text-swiss-coffee font-body text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:opacity-90">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Tambah menu</span>
+        </button>
+      </div>
+
+      <nav aria-label="Navigasi utama" class="grid grid-cols-4 border-t border-blue-veil bg-white">
+        <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+          </svg>
+          <span class="text-label-sm">Order</span>
+        </a>
+        <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <path d="M8 11h8M8 15h5"></path>
+          </svg>
+          <span class="text-label-sm">Rekap</span>
+        </a>
+        <a href="#" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-hillside-grove text-dark-chocolate">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+          </svg>
+          <span class="text-label-sm font-bold text-dark-chocolate">Menu</span>
+        </a>
+        <a href="#" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 py-1.5 border-t-2 border-transparent text-muted-cocoa hover:text-dark-chocolate">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="text-label-sm">Atur</span>
+        </a>
+      </nav>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleSwitch(btn) {
+      var checked = btn.getAttribute('aria-checked') === 'true';
+      btn.setAttribute('aria-checked', String(!checked));
+      if (!checked) {
+        btn.className = 'w-12 h-7 shrink-0 rounded-full bg-hillside-grove p-0.5 inline-flex items-center justify-end transition-colors duration-state-change ease-state-change';
+      } else {
+        btn.className = 'w-12 h-7 shrink-0 rounded-full bg-blue-veil p-0.5 inline-flex items-center justify-start transition-colors duration-state-change ease-state-change';
+      }
+    }
+
+    function toggleSheet(open) {
+      var sheet = document.getElementById('add-menu-sheet');
+      if (open) {
+        sheet.classList.remove('hidden');
+      } else {
+        sheet.classList.add('hidden');
+      }
+    }
+
+    function addSizeRow(name, price) {
+      var container = document.getElementById('size-rows');
+      var row = document.createElement('div');
+      row.className = 'grid grid-cols-12 gap-gutter-xs items-center';
+      row.innerHTML =
+        '<input type="text" value="' + name + '" placeholder="Ukuran" aria-label="Nama ukuran" class="col-span-5 min-h-[44px] px-3 py-2 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">' +
+        '<input type="number" inputmode="numeric" value="' + price + '" placeholder="Harga" aria-label="Harga ukuran" class="col-span-5 min-h-[44px] px-3 py-2 rounded-DEFAULT bg-white border border-blue-veil text-body-md text-dark-chocolate tabular-nums focus:outline-none focus:border-2 focus:border-dark-chocolate focus:ring-0">' +
+        '<button type="button" onclick="this.parentElement.remove()" aria-label="Hapus ukuran" class="col-span-2 min-h-[44px] rounded-DEFAULT text-terracotta inline-flex items-center justify-center hover:bg-white"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>';
+      container.appendChild(row);
+    }
+
+    function openMenuSheet(name, sizes) {
+      document.getElementById('sheet-title').textContent = name ? 'Atur ukuran menu' : 'Tambah menu';
+      document.getElementById('sheet-menu-name').value = name;
+      var container = document.getElementById('size-rows');
+      container.innerHTML = '';
+      sizes.forEach(function (s) { addSizeRow(s.name, s.price); });
+      toggleSheet(true);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,26 @@
+[package]
+name = "moonsips"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["multipart"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["fs", "trace"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros"] }
+askama = "0.14"
+serde = { version = "1", features = ["derive"] }
+tower-sessions = "0.15"
+tower-sessions-sqlx-store = { version = "0.15", features = ["sqlite"] }
+argon2 = "0.5"
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+urlencoding = "2"
+rand = "0.9"
+
+[dev-dependencies]
+http-body-util = "0.1"

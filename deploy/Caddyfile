@@ -1,0 +1,5 @@
+# Ganti domain sesuai milikmu. Caddy mengurus sertifikat HTTPS otomatis.
+moonsips.example.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000
+}

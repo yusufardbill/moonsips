@@ -1,0 +1,136 @@
+{#-
+  Form order baru / edit order (F3) dengan total otomatis (F4).
+  - Total dihitung ulang di browser oleh static/app.js (data-price di tiap input)
+    dan dihitung lagi di server saat disimpan — server tetap sumber kebenaran.
+  - `editable == false` (batch ditutup) → form jadi read-only.
+-#}
+{% extends "layout.html" %}
+{% block title %}{% if existing.is_some() %}Ubah order{% else %}Order baru{% endif %}{% endblock %}
+{% block content %}
+<main class="page">
+  <header class="header-back">
+    <a class="btn btn-icon plain" href="/batches/{{ batch.id }}" aria-label="Kembali ke detail batch" style="margin-left:-8px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </a>
+    <div class="stack-xs">
+      <h1 class="h-page">{% if existing.is_some() %}Ubah order{% else %}Order baru{% endif %}</h1>
+      <span class="label-sm muted">{{ batch.name }}</span>
+    </div>
+  </header>
+
+  {% if let Some(err) = error %}
+  <p class="alert alert-error" role="alert">
+    {{ err }}
+    {% if let Some(dup) = duplicate_id %} — <a href="/orders/{{ dup }}/edit">buka order yang sudah ada</a>{% endif %}
+  </p>
+  {% endif %}
+  {% if !editable %}
+  <p class="alert alert-info">Batch sudah ditutup, order ini hanya bisa dilihat.</p>
+  {% endif %}
+
+  <form id="order-form" class="stack" method="post"
+        action="{% if let Some(ex) = existing %}/orders/{{ ex.id }}/edit{% else %}/batches/{{ batch.id }}/orders/new{% endif %}">
+    <fieldset class="card stack" style="margin:0" {% if !editable %}disabled{% endif %} aria-label="Data pelanggan">
+      <div class="field">
+        <label for="customer-name">Nama pelanggan</label>
+        <input id="customer-name" class="input" name="name" value="{{ name }}" list="customer-suggestions"
+               placeholder="Ketik nama pelanggan" autocomplete="off" required maxlength="80">
+        <datalist id="customer-suggestions">
+          {% for c in customers %}<option value="{{ c.name }}" data-phone="{{ c.phone }}"></option>{% endfor %}
+        </datalist>
+      </div>
+      <label class="field">
+        <span>Nomor WhatsApp</span>
+        <input id="customer-wa" class="input num" type="tel" inputmode="tel" name="phone" value="{{ phone }}" placeholder="08xx" required>
+      </label>
+    </fieldset>
+
+    <section class="stack-sm" aria-label="Pilih minuman">
+      <h2 class="h-section">Pilih menu</h2>
+      <fieldset class="card card-list" style="margin:0" {% if !editable %}disabled{% endif %}>
+        {#- Satu blok per menu; satu stepper per ukuran. Menu dengan satu ukuran
+            ditampilkan ringkas dalam satu baris. -#}
+        {% for g in groups %}
+        <div class="item stack-sm">
+          {% if g.sizes.len() > 1 %}<p class="label-lg">{{ g.name }}</p>{% endif %}
+          {% for it in g.sizes %}
+          <div class="row">
+            <div class="grow">
+              {% if g.sizes.len() > 1 %}
+              <p>{{ it.size_name }}</p>
+              {% else %}
+              <p class="label-lg">{{ g.name }}</p>
+              {% endif %}
+              <p class="label-sm muted num">{% if g.sizes.len() == 1 %}{{ it.size_name }} · {% endif %}{{ it.price }}</p>
+            </div>
+            <div class="stepper" role="group" aria-label="Jumlah {{ g.name }} {{ it.size_name }}">
+              <button type="button" class="btn btn-icon" data-step="-1" aria-label="Kurangi {{ g.name }} {{ it.size_name }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+              </button>
+              <input type="number" inputmode="numeric" min="0" max="9999" name="qty_{{ it.variant_id }}"
+                     value="{{ it.qty }}" data-price="{{ it.price.0 }}" aria-label="Jumlah {{ g.name }} {{ it.size_name }}">
+              <button type="button" class="btn btn-icon dark" data-step="1" aria-label="Tambah {{ g.name }} {{ it.size_name }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="item empty">
+          <p>Belum ada menu aktif.</p>
+          <a class="btn btn-secondary btn-sm" href="/products">Atur menu dulu</a>
+        </div>
+        {% endfor %}
+      </fieldset>
+    </section>
+
+    <fieldset class="card stack" style="margin:0" {% if !editable %}disabled{% endif %} aria-label="Ongkir dan catatan">
+      <label class="field">
+        <span>Ongkir (Rp)</span>
+        <input id="shipping" class="input num" type="text" inputmode="numeric" name="shipping" value="{{ shipping }}" placeholder="0">
+      </label>
+      <label class="field">
+        <span>Catatan (opsional)</span>
+        <input class="input" name="note" value="{{ note }}" placeholder="Contoh: Es terpisah, antar sore" maxlength="300">
+      </label>
+    </fieldset>
+  </form>
+
+  {% if let Some(ex) = existing %}
+  <section class="card stack" aria-label="Tagihan">
+    <div class="row">
+      <h2 class="h-section">Tagihan</h2>
+      {% if ex.paid %}<span class="pill pill-paid">Lunas</span>{% else %}<span class="pill pill-unpaid">Belum bayar</span>{% endif %}
+    </div>
+    <a class="btn btn-primary btn-block" href="/orders/{{ ex.id }}/wa" target="_blank" rel="noopener">Kirim tagihan WhatsApp</a>
+    <details>
+      <summary class="label-sm muted" style="cursor:pointer">WhatsApp tidak terbuka? Salin teks tagihan</summary>
+      <div class="stack-sm" style="margin-top:8px">
+        <p id="bill-text" class="wa-bubble">{{ ex.bill_text }}</p>
+        <button type="button" class="btn btn-secondary" data-copy="#bill-text">Salin teks</button>
+      </div>
+    </details>
+    <a class="label-sm muted" href="{{ ex.pay_link }}" target="_blank" rel="noopener">Lihat halaman bayar pembeli ↗</a>
+  </section>
+
+  {% if editable && !ex.paid %}
+  <form method="post" action="/orders/{{ ex.id }}/delete" onsubmit="return confirm('Hapus order ini?')">
+    <button class="btn btn-danger btn-block" type="submit">Hapus order</button>
+  </form>
+  {% endif %}
+  {% endif %}
+</main>
+{% endblock %}
+
+{% block bottom_action %}
+{% if editable %}
+<div class="bottom-total">
+  <div class="stack-xs">
+    <span class="label-sm muted">Total</span>
+    <span id="live-total" class="h-page num">{{ total }}</span>
+  </div>
+  <button class="btn btn-primary" type="submit" form="order-form">Simpan</button>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{#-
+  Satu menu di Kelola Menu (desain docs/stock_revisi.html). Butuh variabel `p` (Product).
+  - Switch → aktif/nonaktif lewat htmx (fallback: form POST biasa).
+  - "Atur ukuran" → buka <dialog id="sheet-{id}"> yang dirender di products/list.html.
+-#}
+<div id="product-{{ p.id }}" class="item stack-sm">
+  <div class="row">
+    <div class="grow">
+      <p class="label-lg {% if !p.active %}muted{% endif %}">{{ p.name }}</p>
+      <p class="label-sm muted num">{{ p.variants.len() }} opsi ukuran{% if !p.active %} · nonaktif{% endif %}</p>
+    </div>
+    <form class="inline-form" method="post" action="/products/{{ p.id }}/toggle"
+          hx-post="/products/{{ p.id }}/toggle" hx-target="#product-{{ p.id }}" hx-swap="outerHTML">
+      <button type="submit" class="switch" role="switch" aria-checked="{{ p.active }}" aria-label="Aktifkan {{ p.name }}"><span></span></button>
+    </form>
+  </div>
+  <div class="row wrap">
+    <div class="row wrap" style="justify-content:flex-start;gap:6px">
+      {% for v in p.variants %}
+      <span class="size-chip num {% if !p.active %}muted{% endif %}">{{ v.name }} · {{ v.price() }}</span>
+      {% else %}
+      <span class="label-sm muted">Belum ada ukuran</span>
+      {% endfor %}
+    </div>
+    <button type="button" class="link-btn {% if !p.active %}muted{% endif %}" data-open-dialog="#sheet-{{ p.id }}">Atur ukuran</button>
+  </div>
+</div>

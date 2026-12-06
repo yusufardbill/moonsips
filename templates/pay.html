@@ -1,0 +1,58 @@
+{#- Halaman bayar publik. Tidak memakai layout admin (tanpa navigasi). -#}
+{% extends "base.html" %}
+{% block meta %}<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">{% endblock %}
+{% block title %}Pembayaran{% endblock %}
+{% block body %}
+<main class="page page-public">
+  <header class="stack-xs center" style="padding-top:8px">
+    <span class="brand" style="font-size:24px;line-height:28px"><span style="width:24px;height:24px;display:inline-flex">{% include "partials/moon.svg" %}</span>MoonSips</span>
+    <h1 class="h-display" style="margin-top:8px">Halo {{ greeting }}</h1>
+    <p class="muted">Rincian pesananmu untuk {{ batch_name }}</p>
+  </header>
+
+  <section class="card stack-sm" aria-label="Rincian pesanan">
+    {% for it in items %}
+    <div class="row">
+      <span>{{ it.name }} ×{{ it.qty }}</span>
+      <span class="num">{{ it.subtotal() }}</span>
+    </div>
+    {% endfor %}
+    {% if shipping.0 > 0 %}
+    <div class="row muted">
+      <span>Ongkir</span>
+      <span class="num">{{ shipping }}</span>
+    </div>
+    {% endif %}
+    <div class="row-base divider">
+      <span class="label-lg">Total bayar</span>
+      <span class="big-num">{{ total }}</span>
+    </div>
+  </section>
+
+  {% if paid %}
+  <section class="card stack center" aria-label="Status pembayaran">
+    <span class="pill pill-paid" style="padding:4px 12px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+      Lunas
+    </span>
+    <p>Pembayaran sudah diterima. Terima kasih!</p>
+  </section>
+  {% else %}
+  <section class="card stack center" style="padding:24px" aria-label="Kode pembayaran QRIS">
+    {% if let Some(url) = qris_url %}
+    <img class="qris-img" src="{{ url }}" alt="Kode QRIS MoonSips untuk pembayaran {{ total }}">
+    <a class="btn btn-primary btn-block" href="{{ url }}" download="QRIS-MoonSips">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Simpan QRIS
+    </a>
+    {% else %}
+    <p class="muted">QRIS belum tersedia. Silakan hubungi MoonSips lewat WhatsApp untuk info pembayaran.</p>
+    {% endif %}
+    <p class="alert alert-info" style="width:100%">Setelah bayar, kirim bukti ke WhatsApp ya</p>
+  </section>
+  {% endif %}
+
+  {#- Footer informasi pembuat aplikasi (permintaan Ucup). -#}
+  <footer class="site-footer">Dibuat oleh ShaziaDev</footer>
+</main>
+{% endblock %}
