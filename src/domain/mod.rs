@@ -10,3 +10,4 @@ pub mod order;
 pub mod paycode;
 pub mod phone;
 pub mod variant;
+pub mod vcard;

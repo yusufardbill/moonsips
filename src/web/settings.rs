@@ -1,4 +1,5 @@
-//! Pengaturan: template pesan tagihan + upload gambar QRIS (F5).
+//! Pengaturan: template pesan tagihan + upload gambar QRIS (F5),
+//! dan impor kontak pelanggan dari file `.vcf` (ADR-023).
 
 use askama::Template;
 use axum::extract::{Multipart, Query, State};
@@ -6,13 +7,16 @@ use axum::http::StatusCode;
 use axum::response::{IntoResponse, Redirect, Response};
 use serde::Deserialize;
 
-use crate::db::settings;
+use crate::db::{customers, settings};
+use crate::domain::vcard;
 
 use super::error::{AppError, AppResult};
 use super::{AppState, render};
 
 const MAX_QRIS_BYTES: usize = 2 * 1024 * 1024;
 const MAX_TEMPLATE_CHARS: usize = 1000;
+/// Ekspor seluruh buku kontak iPhone bisa berisi foto, jadi batasnya longgar.
+pub const MAX_VCF_BYTES: usize = 15 * 1024 * 1024;
 
 #[derive(Template)]
 #[template(path = "settings.html")]
@@ -22,11 +26,22 @@ struct SettingsPage {
     qris_url: Option<String>,
     saved: bool,
     error: Option<String>,
+    imported: Option<ImportSummary>,
+}
+
+/// Ringkasan setelah impor `.vcf`, dibawa lewat query string (pola PRG).
+struct ImportSummary {
+    added: usize,
+    existing: usize,
+    skipped: usize,
 }
 
 #[derive(Deserialize)]
 pub struct PageQuery {
     saved: Option<String>,
+    added: Option<usize>,
+    existing: Option<usize>,
+    skipped: Option<usize>,
 }
 
 pub async fn page(
@@ -34,7 +49,20 @@ pub async fn page(
     Query(q): Query<PageQuery>,
 ) -> AppResult<Response> {
     let template = settings::bill_template(&state.pool).await?;
-    render_page(&state, template, q.saved.is_some(), None, StatusCode::OK).await
+    let imported = q.added.map(|added| ImportSummary {
+        added,
+        existing: q.existing.unwrap_or(0),
+        skipped: q.skipped.unwrap_or(0),
+    });
+    render_page_full(
+        &state,
+        template,
+        q.saved.is_some(),
+        None,
+        imported,
+        StatusCode::OK,
+    )
+    .await
 }
 
 async fn render_page(
@@ -42,6 +70,17 @@ async fn render_page(
     template: String,
     saved: bool,
     error: Option<String>,
+    status: StatusCode,
+) -> AppResult<Response> {
+    render_page_full(state, template, saved, error, None, status).await
+}
+
+async fn render_page_full(
+    state: &AppState,
+    template: String,
+    saved: bool,
+    error: Option<String>,
+    imported: Option<ImportSummary>,
     status: StatusCode,
 ) -> AppResult<Response> {
     let qris_url = settings::get(&state.pool, settings::QRIS_PATH)
@@ -53,6 +92,7 @@ async fn render_page(
         qris_url,
         saved,
         error,
+        imported,
     })?;
     Ok((status, html).into_response())
 }
@@ -152,6 +192,70 @@ pub async fn save(State(state): State<AppState>, mut multipart: Multipart) -> Ap
 
     settings::set(&state.pool, settings::BILL_TEMPLATE, template_trimmed).await?;
     Ok(Redirect::to("/settings?saved=1").into_response())
+}
+
+/// `POST /customers/import` (multipart): file `vcf` berisi satu atau banyak kontak.
+///
+/// Kontak yang punya nama + nomor valid ditambahkan sebagai pelanggan, jadi
+/// langsung muncul di saran nama form order. Pengganti Contact Picker API
+/// yang tidak tersedia di Safari iOS (ADR-022, ADR-023).
+pub async fn import_contacts(
+    State(state): State<AppState>,
+    mut multipart: Multipart,
+) -> AppResult<Response> {
+    let mut file: Option<Vec<u8>> = None;
+    while let Some(field) = multipart
+        .next_field()
+        .await
+        .map_err(|e| AppError::BadRequest(format!("Form tidak valid: {e}")))?
+    {
+        if field.name() == Some("vcf") {
+            let bytes = field.bytes().await.map_err(|_| {
+                AppError::BadRequest("File kontak terlalu besar (maks 15 MB).".into())
+            })?;
+            file = Some(bytes.to_vec());
+        }
+    }
+
+    let Some(bytes) = file.filter(|b| !b.is_empty()) else {
+        return import_error(&state, "Pilih file kontak (.vcf) dulu.").await;
+    };
+    if bytes.len() > MAX_VCF_BYTES {
+        return import_error(&state, "File kontak maksimal 15 MB.").await;
+    }
+    // Ekspor lama kadang bukan UTF-8 murni; karakter rusak cukup diganti.
+    let text = String::from_utf8_lossy(&bytes);
+    if !text.to_ascii_uppercase().contains("BEGIN:VCARD") {
+        return import_error(&state, "File ini bukan file kontak (.vcf).").await;
+    }
+
+    let parsed = vcard::parse(&text);
+    if parsed.contacts.is_empty() {
+        return import_error(
+            &state,
+            "Tidak ada kontak dengan nama dan nomor WhatsApp yang valid di file ini.",
+        )
+        .await;
+    }
+    let count = customers::import(&state.pool, &parsed.contacts).await?;
+    Ok(Redirect::to(&format!(
+        "/settings?added={}&existing={}&skipped={}#impor-kontak",
+        count.added, count.existing, parsed.skipped
+    ))
+    .into_response())
+}
+
+/// Tampilkan ulang halaman pengaturan dengan pesan error impor.
+async fn import_error(state: &AppState, msg: &str) -> AppResult<Response> {
+    let template = settings::bill_template(&state.pool).await?;
+    render_page(
+        state,
+        template,
+        false,
+        Some(msg.into()),
+        StatusCode::UNPROCESSABLE_ENTITY,
+    )
+    .await
 }
 
 /// Simpan file QRIS dengan nama unik per upload (`qris-<detik>.png`) supaya

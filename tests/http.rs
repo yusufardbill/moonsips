@@ -259,3 +259,71 @@ async fn full_flow_order_to_wa_and_pay_page() {
         .unwrap();
     assert_eq!(res.status(), StatusCode::BAD_REQUEST);
 }
+
+fn post_vcf(cookie: &str, vcf: &str) -> Request<Body> {
+    let boundary = "XmoonsipsX";
+    let body = format!(
+        "--{boundary}\r\nContent-Disposition: form-data; name=\"vcf\"; filename=\"kontak.vcf\"\r\n\
+Content-Type: text/vcard\r\n\r\n{vcf}\r\n--{boundary}--\r\n"
+    );
+    Request::post("/customers/import")
+        .header(
+            header::CONTENT_TYPE,
+            format!("multipart/form-data; boundary={boundary}"),
+        )
+        .header(header::COOKIE, cookie)
+        .body(Body::from(body))
+        .unwrap()
+}
+
+/// ADR-023: impor kontak .vcf → pelanggan baru, nomor lama tidak diubah namanya.
+#[tokio::test]
+async fn import_contacts_from_vcf() {
+    let (app, pool) = app().await;
+    let cookie = login(&app).await;
+
+    sqlx::query("INSERT INTO customers (name, phone) VALUES ('Ayu Lama', '6281234567890')")
+        .execute(&pool)
+        .await
+        .unwrap();
+
+    let vcf = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Ayu Putri\r\nTEL;type=CELL:+62 812-3456-7890\r\nEND:VCARD\r\n\
+BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Budi\r\nTEL;type=CELL:0813 1111 2222\r\nEND:VCARD\r\n\
+BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Tanpa Nomor\r\nEND:VCARD\r\n";
+    let res = app.clone().oneshot(post_vcf(&cookie, vcf)).await.unwrap();
+    assert_eq!(res.status(), StatusCode::SEE_OTHER);
+    let loc = res.headers()[header::LOCATION]
+        .to_str()
+        .unwrap()
+        .to_string();
+    assert_eq!(loc, "/settings?added=1&existing=1&skipped=1#impor-kontak");
+
+    let names: Vec<(String,)> = sqlx::query_as("SELECT name FROM customers ORDER BY phone")
+        .fetch_all(&pool)
+        .await
+        .unwrap();
+    assert_eq!(names, vec![("Ayu Lama".into(),), ("Budi".into(),)]);
+
+    let page = body_text(
+        app.clone()
+            .oneshot(
+                Request::get("/settings?added=1&existing=1&skipped=1")
+                    .header(header::COOKIE, &cookie)
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap(),
+    )
+    .await;
+    assert!(page.contains("1 pelanggan baru ditambahkan"));
+
+    // Bukan file vCard → error ramah, bukan 500.
+    let res = app
+        .clone()
+        .oneshot(post_vcf(&cookie, "halo"))
+        .await
+        .unwrap();
+    assert_eq!(res.status(), StatusCode::UNPROCESSABLE_ENTITY);
+    assert!(body_text(res).await.contains("bukan file kontak"));
+}

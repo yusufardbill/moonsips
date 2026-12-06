@@ -4,10 +4,15 @@
 <main class="page">
   <header class="header">
     <h1 class="h-page">Pengaturan</h1>
-    <p class="muted">Atur template pesan tagihan WhatsApp dan gambar QRIS.</p>
+    <p class="muted">Atur template pesan tagihan WhatsApp, gambar QRIS, dan impor kontak.</p>
   </header>
 
   {% if saved %}<p class="alert alert-ok" role="status">Pengaturan tersimpan.</p>{% endif %}
+  {% if let Some(r) = imported %}
+  <p class="alert alert-ok" role="status">
+    {{ r.added }} pelanggan baru ditambahkan{% if r.existing > 0 %}, {{ r.existing }} sudah terdaftar (nama tidak diubah){% endif %}{% if r.skipped > 0 %}, {{ r.skipped }} dilewati (tanpa nama, nomor tidak valid, atau dobel){% endif %}.
+  </p>
+  {% endif %}
   {% if let Some(err) = error %}<p class="alert alert-error" role="alert">{{ err }}</p>{% endif %}
 
   <form id="settings-form" class="stack" method="post" action="/settings" enctype="multipart/form-data">
@@ -55,6 +60,28 @@
     </section>
 
     <button class="btn btn-primary btn-block" type="submit">Simpan pengaturan</button>
+  </form>
+
+  {#- Form terpisah: <form> tidak boleh bersarang di dalam form pengaturan. (ADR-023) -#}
+  <form id="impor-kontak" class="card stack" method="post" action="/customers/import" enctype="multipart/form-data" aria-label="Impor kontak">
+    <div class="stack-xs">
+      <h2 class="h-section">Impor kontak (.vcf)</h2>
+      <p class="label-sm muted">Kontak dengan nama dan nomor WhatsApp masuk ke daftar pelanggan, lalu muncul sebagai saran nama di form order. Nomor yang sudah terdaftar tidak diubah.</p>
+    </div>
+    <details class="label-sm muted">
+      <summary>Cara ambil file .vcf dari iPhone</summary>
+      <ol style="margin:8px 0 0;padding-left:20px">
+        <li>Satu kontak: buka app <b>Kontak</b> → pilih kontak → <b>Bagikan Kontak</b> → <b>Simpan ke File</b>.</li>
+        <li>Banyak kontak: di app <b>Kontak</b> buka <b>Daftar</b>, tekan lama daftar (mis. <i>Semua Kontak</i>) → <b>Ekspor</b> → <b>Simpan ke File</b>.</li>
+        <li>Lalu ketuk tombol di bawah dan pilih file itu dari app <b>File</b>.</li>
+      </ol>
+    </details>
+    <label class="btn btn-secondary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      <span id="vcf-label">Pilih file kontak</span>
+      <input id="vcf-input" class="sr-only" type="file" name="vcf" accept=".vcf,.vcard,text/vcard,text/x-vcard">
+    </label>
+    <button class="btn btn-primary btn-block" type="submit">Impor kontak</button>
   </form>
 
   <form method="post" action="/logout" class="desktop-hide">

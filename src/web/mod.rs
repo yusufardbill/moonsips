@@ -85,6 +85,12 @@ pub async fn router(state: AppState) -> anyhow::Result<Router> {
                 // Upload QRIS maks 2 MB + sisa form; default axum 2 MB terlalu pas.
                 .layer(DefaultBodyLimit::max(3 * 1024 * 1024)),
         )
+        .route(
+            "/customers/import",
+            post(settings::import_contacts)
+                // File .vcf maks 15 MB + sisa form (ADR-023).
+                .layer(DefaultBodyLimit::max(settings::MAX_VCF_BYTES + 1024 * 1024)),
+        )
         .route("/logout", post(auth::logout))
         .route_layer(middleware::from_fn(auth::require_admin));
 

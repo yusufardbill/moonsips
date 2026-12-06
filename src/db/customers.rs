@@ -34,6 +34,7 @@ pub async fn upsert(
 }
 
 /// Daftar pembeli untuk saran nama di form order (paling sering order dulu).
+/// Batas 2000 supaya kontak hasil impor `.vcf` (belum pernah order) ikut muncul.
 pub async fn list_for_suggestions(pool: &SqlitePool) -> sqlx::Result<Vec<Customer>> {
     sqlx::query_as(
         "SELECT c.id, c.name, c.phone
@@ -41,8 +42,45 @@ pub async fn list_for_suggestions(pool: &SqlitePool) -> sqlx::Result<Vec<Custome
          LEFT JOIN orders o ON o.customer_id = c.id
          GROUP BY c.id
          ORDER BY COUNT(o.id) DESC, c.name
-         LIMIT 200",
+         LIMIT 2000",
     )
     .fetch_all(pool)
     .await
+}
+
+/// Hasil impor kontak `.vcf` (ADR-023).
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct ImportCount {
+    /// Pelanggan baru yang ditambahkan.
+    pub added: usize,
+    /// Nomor sudah terdaftar — dibiarkan, nama tersimpan tidak diubah.
+    pub existing: usize,
+}
+
+/// Tambahkan kontak sebagai pelanggan dalam satu transaksi. Nomor yang sudah
+/// ada **tidak** ditimpa namanya, supaya satu pelanggan tidak berganti nama
+/// hanya karena di HP disimpan berbeda (sama dengan ADR-022).
+pub async fn import(
+    pool: &SqlitePool,
+    contacts: &[crate::domain::vcard::Contact],
+) -> sqlx::Result<ImportCount> {
+    let mut tx = pool.begin().await?;
+    let mut count = ImportCount::default();
+    for c in contacts {
+        let res = sqlx::query(
+            "INSERT INTO customers (name, phone) VALUES (?, ?)
+             ON CONFLICT(phone) DO NOTHING",
+        )
+        .bind(&c.name)
+        .bind(&c.phone)
+        .execute(&mut *tx)
+        .await?;
+        if res.rows_affected() == 1 {
+            count.added += 1;
+        } else {
+            count.existing += 1;
+        }
+    }
+    tx.commit().await?;
+    Ok(count)
 }

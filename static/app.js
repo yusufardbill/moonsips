@@ -71,6 +71,10 @@
           (tel ? nameInput : phoneInput).focus();
         }).catch(function () { /* izin ditolak / tidak didukung: isi manual */ });
       });
+    } else {
+      // Safari iOS tanpa Contact Picker: arahkan ke impor .vcf (ADR-023).
+      var importLink = document.getElementById("import-contact-link");
+      if (importLink) importLink.hidden = false;
     }
   }
 
@@ -186,6 +190,16 @@
       img.style.display = "";
       var empty = document.getElementById("qris-empty");
       if (empty) empty.style.display = "none";
+    });
+  }
+
+  // Impor kontak .vcf (ADR-023): tampilkan nama file yang dipilih.
+  var vcfInput = document.getElementById("vcf-input");
+  var vcfLabel = document.getElementById("vcf-label");
+  if (vcfInput && vcfLabel) {
+    vcfInput.addEventListener("change", function () {
+      var f = vcfInput.files && vcfInput.files[0];
+      vcfLabel.textContent = f ? f.name : "Pilih file kontak";
     });
   }
 
