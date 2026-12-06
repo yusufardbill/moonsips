@@ -5,7 +5,7 @@ dan mengirim tagihan lewat WhatsApp dengan satu ketukan.
 
 - Kebutuhan produk: [`docs/PRD MoonSips Pre-Order.md`](docs/PRD%20MoonSips%20Pre-Order.md)
 - Rancangan teknis: [`docs/TRD.md`](docs/TRD.md)
-- Keputusan yang berbeda dari TRD/desain: [`docs/ADR/20261206_initial_feature.md`](docs/ADR/20261206_initial_feature.md), revisi menu & ukuran: [`docs/ADR/20261206_menu_sizes.md`](docs/ADR/20261206_menu_sizes.md), deploy Dokploy: [`docs/ADR/20261206_deploy_dokploy.md`](docs/ADR/20261206_deploy_dokploy.md)
+- Keputusan yang berbeda dari TRD/desain: [`docs/ADR/20261206_initial_feature.md`](docs/ADR/20261206_initial_feature.md), revisi menu & ukuran: [`docs/ADR/20261206_menu_sizes.md`](docs/ADR/20261206_menu_sizes.md), deploy Dokploy: [`docs/ADR/20261206_deploy_dokploy.md`](docs/ADR/20261206_deploy_dokploy.md), PWA: [`docs/ADR/20261206_pwa.md`](docs/ADR/20261206_pwa.md)
 
 ## Stack
 

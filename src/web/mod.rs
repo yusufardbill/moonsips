@@ -19,7 +19,7 @@ use axum::response::Html;
 use axum::routing::{get, post};
 use axum::{Router, middleware};
 use sqlx::SqlitePool;
-use tower_http::services::ServeDir;
+use tower_http::services::{ServeDir, ServeFile};
 use tower_http::trace::TraceLayer;
 use tower_sessions::cookie::SameSite;
 use tower_sessions::cookie::time::Duration;
@@ -93,6 +93,15 @@ pub async fn router(state: AppState) -> anyhow::Result<Router> {
         .route("/login", get(auth::login_page).post(auth::login_submit))
         .route("/bayar/{code}", get(pay::page))
         .route("/healthz", get(healthz))
+        // PWA (ADR-021). Service worker harus di root supaya scope-nya "/".
+        .route_service(
+            "/sw.js",
+            ServeFile::new(state.config.static_dir.join("sw.js")),
+        )
+        .route_service(
+            "/manifest.webmanifest",
+            ServeFile::new(state.config.static_dir.join("manifest.webmanifest")),
+        )
         .nest_service("/static", ServeDir::new(&state.config.static_dir))
         .nest_service("/uploads", ServeDir::new(&state.config.upload_dir));
 

@@ -91,6 +91,55 @@ async fn healthz_and_unknown_pay_code() {
 }
 
 #[tokio::test]
+async fn pwa_files_are_public_and_linked() {
+    let (app, _) = app().await;
+
+    let res = app
+        .clone()
+        .oneshot(get("/manifest.webmanifest"))
+        .await
+        .unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+    assert_eq!(
+        res.headers()[header::CONTENT_TYPE],
+        "application/manifest+json"
+    );
+    let manifest = body_text(res).await;
+    assert!(manifest.contains(r#""start_url": "/""#));
+    // Setiap ikon di manifest harus benar-benar ada.
+    let srcs: Vec<&str> = manifest
+        .split(r#""src": ""#)
+        .skip(1)
+        .map(|s| s.split('"').next().unwrap())
+        .collect();
+    assert!(srcs.len() >= 3);
+    for src in srcs {
+        let res = app.clone().oneshot(get(src)).await.unwrap();
+        assert_eq!(res.status(), StatusCode::OK, "{src}");
+    }
+
+    let res = app.clone().oneshot(get("/sw.js")).await.unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+    assert!(
+        res.headers()[header::CONTENT_TYPE]
+            .to_str()
+            .unwrap()
+            .contains("javascript")
+    );
+
+    let res = app
+        .clone()
+        .oneshot(get("/static/offline.html"))
+        .await
+        .unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+
+    let html = body_text(app.clone().oneshot(get("/login")).await.unwrap()).await;
+    assert!(html.contains(r#"rel="manifest""#));
+    assert!(html.contains("serviceWorker"));
+}
+
+#[tokio::test]
 async fn invalid_menu_sheet_reopens_with_error() {
     let (app, _) = app().await;
     let cookie = login(&app).await;
