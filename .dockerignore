@@ -1,0 +1,13 @@
+target
+.git
+docs
+deploy
+tests
+*.db
+*.db-shm
+*.db-wal
+uploads
+backup
+.env
+.env.*
+!.env.example

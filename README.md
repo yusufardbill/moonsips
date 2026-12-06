@@ -5,7 +5,7 @@ dan mengirim tagihan lewat WhatsApp dengan satu ketukan.
 
 - Kebutuhan produk: [`docs/PRD MoonSips Pre-Order.md`](docs/PRD%20MoonSips%20Pre-Order.md)
 - Rancangan teknis: [`docs/TRD.md`](docs/TRD.md)
-- Keputusan yang berbeda dari TRD/desain: [`docs/ADR/20261206_initial_feature.md`](docs/ADR/20261206_initial_feature.md), revisi menu & ukuran: [`docs/ADR/20261206_menu_sizes.md`](docs/ADR/20261206_menu_sizes.md)
+- Keputusan yang berbeda dari TRD/desain: [`docs/ADR/20261206_initial_feature.md`](docs/ADR/20261206_initial_feature.md), revisi menu & ukuran: [`docs/ADR/20261206_menu_sizes.md`](docs/ADR/20261206_menu_sizes.md), deploy Dokploy: [`docs/ADR/20261206_deploy_dokploy.md`](docs/ADR/20261206_deploy_dokploy.md)
 
 ## Stack
 
@@ -55,7 +55,25 @@ tests/http.rs      # test HTTP lewat tower::ServiceExt::oneshot
 deploy/            # systemd, Caddy, contoh env, skrip backup
 ```
 
-## Deploy ke VPS (ringkas)
+## Deploy (Dokploy)
+
+Aplikasi di-deploy sebagai container dari `Dockerfile` lewat Dokploy (lihat ADR-018–020):
+
+- Sumber: GitHub `yusufardbill/moonsips`, branch `main`, build type **Dockerfile**, port container **3000**.
+- **Volume Mount** (bukan bind) ke `/data`. Wajib, karena database dan QRIS disimpan di sana.
+- Env wajib: `ADMIN_PASSWORD_HASH` (tanpa kutip), `BASE_URL=https://domain-kamu`.
+- Domain + HTTPS lewat Traefik Dokploy. Jalankan **1 replika saja** (SQLite).
+
+Tes image di laptop:
+
+```bash
+docker build -t moonsips .
+docker run --rm -p 3000:3000 -v moonsips-data:/data \
+  -e ADMIN_PASSWORD_HASH='...' -e BASE_URL=http://localhost:3000 moonsips
+```
+
+## Deploy manual ke VPS tanpa Dokploy (cadangan)
+
 
 ```bash
 cargo build --release
